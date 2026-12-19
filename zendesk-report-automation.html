@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zendesk Report Automation | Case Study — Jay Magayanes</title>
+  <meta name="description" content="Case study: Python script built by Jay Magayanes that pulls Zendesk tickets and writes a CSV dataset and HTML summary.">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">JM</span><span>Jay Magayanes</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
+        <a href="support.html">Customer Support</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-header">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="automation.html">Automation &amp; Data</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">Zendesk Report Automation</span>
+        </nav>
+
+        <span class="eyebrow">Case Study &middot; Python Reporting Script</span>
+        <h1 class="hero-title" style="max-width: 22ch;">Zendesk Report Automation</h1>
+        <p class="lead">Python script that pulls Zendesk tickets and writes both a structured CSV export and a readable HTML summary.</p>
+
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/Zendesk-Report-Automation" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+          <a class="btn" href="https://drive.google.com/file/d/1Zh8saF6_mLPYIuh7r8SaAE1vyEYfAZKY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch Demo Video</a>
+        </div>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span>Category</span><strong>Support Operations &amp; Reporting</strong></div>
+          <div class="case-meta-item"><span>Technologies</span><strong>Python, Zendesk, CSV, HTML</strong></div>
+          <div class="case-meta-item"><span>Outputs</span><strong>CSV Export + HTML Summary</strong></div>
+          <div class="case-meta-item"><span>Data Scope</span><strong>Sample Data</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap case-layout">
+      <article class="case-article">
+        <h2 id="overview">Overview &amp; Business Problem</h2>
+        <p>Support teams often spend recurring time exporting Zendesk tickets and manually formatting updates for stakeholders. This Python script automates pulling ticket records and generating ready-to-share outputs in one step.</p>
+
+        <h2 id="screenshot">Report Output Screenshot</h2>
+        <button type="button" class="shot-trigger shot-trigger-natural" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Zendesk Report Automation HTML summary output">
+          <img src="images/zendesk-report.png" alt="Zendesk Report Automation HTML summary screenshot">
+          <span class="shot-caption"><span>images/zendesk-report.png</span><span class="shot-zoom-badge">Click to enlarge</span></span>
+        </button>
+
+        <h2 id="solution">Solution &amp; Workflow</h2>
+        <div data-flow="Zendesk tickets|Python extraction &amp; formatting|CSV file + HTML summary"></div>
+        <ul>
+          <li>Extracts ticket data via Python.</li>
+          <li>Writes a CSV file for spreadsheet filtering and analysis.</li>
+          <li>Generates a clean HTML summary report suitable for quick browser viewing.</li>
+        </ul>
+
+        <h2 id="limitations">Limitations &amp; Notes</h2>
+        <ul>
+          <li>Public demonstration uses sample data rather than live production support records.</li>
+        </ul>
+      </article>
+
+      <aside class="case-sidebar" aria-label="Project links and navigation">
+        <div class="sidebar-box">
+          <h3>Links</h3>
+          <div class="btn-group">
+            <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/Zendesk-Report-Automation" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+            <a class="btn" style="width: 100%;" href="https://drive.google.com/file/d/1Zh8saF6_mLPYIuh7r8SaAE1vyEYfAZKY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo Video</a>
+          </div>
+        </div>
+        <div class="sidebar-box">
+          <h3>Other Case Studies</h3>
+          <ul class="toc-list">
+            <li><a href="exceptions-database.html">Exceptions Database Portal</a></li>
+            <li><a href="ticket-routing.html">Support Ticket Routing</a></li>
+            <li><a href="8x8-zendesk-integration.html">8x8 &amp; Zendesk Simulator</a></li>
+            <li><a href="nyc-311-analytics.html">NYC 311 Analytics</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>Public versions use sample or public data.</span>
+      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="index.html">Overview</a></div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>
+  <script src="site.js"></script>
+</body>
+</html>

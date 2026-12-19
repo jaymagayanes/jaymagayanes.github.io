@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8x8 &amp; Zendesk Integration Simulator | Case Study — Jay Magayanes</title>
+  <meta name="description" content="Case study: Webhook simulator showing an answered 8x8 call automatically creating a Zendesk ticket and logging the event.">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">JM</span><span>Jay Magayanes</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
+        <a href="support.html">Customer Support</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-header">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="automation.html">Automation &amp; Data</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">8x8 &amp; Zendesk Integration Simulator</span>
+        </nav>
+
+        <span class="eyebrow">Case Study &middot; Webhook Integration Simulator</span>
+        <h1 class="hero-title" style="max-width: 24ch;">8x8 &amp; Zendesk Integration Simulator</h1>
+        <p class="lead">Demonstrates how an answered phone call triggers a webhook to create a Zendesk support ticket and log the integration event.</p>
+
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/8x8-zendeskIntegration" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+          <a class="btn" href="https://drive.google.com/file/d/1argp2Fxxgs-8NRuDg1HkkqA9USlF2lA2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch Demo Video</a>
+        </div>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span>Category</span><strong>Telephony &amp; Helpdesk Integration</strong></div>
+          <div class="case-meta-item"><span>Systems</span><strong>8x8 (Simulated), Zendesk, Webhooks</strong></div>
+          <div class="case-meta-item"><span>Key Mechanism</span><strong>Webhook Trigger &amp; Event Log</strong></div>
+          <div class="case-meta-item"><span>Scope</span><strong>Integration Simulator</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap case-layout">
+      <article class="case-article">
+        <h2 id="overview">Overview &amp; Business Problem</h2>
+        <p>When phone systems and ticketing tools do not communicate automatically, agents spend extra time opening tickets manually for every inbound call. Built around systems I have used in support operations (8x8 and Zendesk), this simulator models the automated webhook handoff.</p>
+
+        <h2 id="screenshot">Simulator Dashboard Screenshot</h2>
+        <button type="button" class="shot-trigger shot-trigger-natural" data-lightbox-src="images/8x8-dashboard.png" data-lightbox-alt="8x8 and Zendesk integration simulator dashboard">
+          <img src="images/8x8-dashboard.png" alt="8x8 and Zendesk integration simulator dashboard screenshot">
+          <span class="shot-caption"><span>images/8x8-dashboard.png</span><span class="shot-zoom-badge">Click to enlarge</span></span>
+        </button>
+
+        <h2 id="solution">Solution &amp; Data Flow</h2>
+        <div data-flow="Call answered|Webhook fires|Zendesk ticket created|Event logged"></div>
+        <ul>
+          <li>Models an answered call event triggering a webhook request.</li>
+          <li>Automatically creates a corresponding Zendesk ticket.</li>
+          <li>Logs the event for auditability and troubleshooting.</li>
+        </ul>
+
+        <h2 id="limitations">Limitations &amp; Notes</h2>
+        <ul>
+          <li>Operates as an integration simulator rather than connecting to a live paid 8x8 enterprise telephony environment.</li>
+        </ul>
+      </article>
+
+      <aside class="case-sidebar" aria-label="Project links and navigation">
+        <div class="sidebar-box">
+          <h3>Links</h3>
+          <div class="btn-group">
+            <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/8x8-zendeskIntegration" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+            <a class="btn" style="width: 100%;" href="https://drive.google.com/file/d/1argp2Fxxgs-8NRuDg1HkkqA9USlF2lA2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo Video</a>
+          </div>
+        </div>
+        <div class="sidebar-box">
+          <h3>Other Case Studies</h3>
+          <ul class="toc-list">
+            <li><a href="exceptions-database.html">Exceptions Database Portal</a></li>
+            <li><a href="zendesk-report-automation.html">Zendesk Report Automation</a></li>
+            <li><a href="ticket-routing.html">Support Ticket Routing</a></li>
+            <li><a href="nyc-311-analytics.html">NYC 311 Analytics</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>Public versions use sample or public data.</span>
+      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="index.html">Overview</a></div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>
+  <script src="site.js"></script>
+</body>
+</html>

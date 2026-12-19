@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exceptions Database Search Portal | Case Study — Jay Magayanes</title>
+  <meta name="description" content="Case study: Replacing a six-sheet Excel workbook with Power Query, Dataverse, and a JavaScript search portal used daily.">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">JM</span><span>Jay Magayanes</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
+        <a href="support.html">Customer Support</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-header">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="automation.html">Automation &amp; Data</a> <span aria-hidden="true">/</span>
+          <span aria-current="page">Exceptions Database Search Portal</span>
+        </nav>
+
+        <span class="eyebrow">Case Study &middot; Internal Operations Tool</span>
+        <h1 class="hero-title" style="max-width: 22ch;">Exceptions Database Search Portal</h1>
+        <p class="lead">Replaced a hard-to-search six-sheet Excel workbook with a Power Query data pipeline, one centralized Dataverse table, and a JavaScript search page used daily.</p>
+
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/exceptionsDatabase_SearchPortal" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+          <a class="btn" href="https://drive.google.com/file/d/1idUeVykxLUvIzHl4FQpl8xme_jfie2cT/view" target="_blank" rel="noopener noreferrer">Watch Demo Video</a>
+        </div>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span>Role Context</span><strong>School Approval Officer (Cambridge)</strong></div>
+          <div class="case-meta-item"><span>Technologies</span><strong>Power Query, Dataverse, JavaScript</strong></div>
+          <div class="case-meta-item"><span>Adoption</span><strong>Used daily by the team</strong></div>
+          <div class="case-meta-item"><span>Public Repo</span><strong>Sample data only</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap case-layout">
+      <article class="case-article">
+        <h2 id="overview">Overview &amp; Business Problem</h2>
+        <p>While reviewing school affiliation applications at Cambridge University Press &amp; Assessment, exception records were maintained across a six-sheet Excel workbook. Checking past decisions meant manually searching through separate worksheet tabs.</p>
+
+        <h2 id="screenshot">Interface Screenshot</h2>
+        <button type="button" class="shot-trigger shot-trigger-natural" data-lightbox-src="images/exceptions-search.png" data-lightbox-alt="Exceptions Database Search Portal interface">
+          <img src="images/exceptions-search.png" alt="Exceptions Database Search Portal web interface screenshot">
+          <span class="shot-caption"><span>images/exceptions-search.png</span><span class="shot-zoom-badge">Click to enlarge</span></span>
+        </button>
+
+        <h2 id="solution">Solution &amp; Data Flow</h2>
+        <p>I consolidated the six Excel worksheets into a single Dataverse table using Power Query for cleaning and merging, then built a dedicated JavaScript search portal so staff can look up exception records from one screen.</p>
+        <div data-flow="Six messy Excel sheets|Power Query cleans and merges|One Dataverse table|JavaScript search page"></div>
+
+        <div class="arch-diagram">
+          <strong>Pipeline Components</strong>
+          <div class="arch-grid">
+            <div class="arch-step"><small>01</small><strong>6 Excel Sheets</strong><span>Scattered source tabs before consolidation.</span></div>
+            <div class="arch-step"><small>02</small><strong>Power Query</strong><span>Cleans and merges inconsistent sheets.</span></div>
+            <div class="arch-step"><small>03</small><strong>Dataverse</strong><span>Centralized single-table data source.</span></div>
+            <div class="arch-step"><small>04</small><strong>JS Search Portal</strong><span>Daily-use lookup interface for the team.</span></div>
+          </div>
+        </div>
+
+        <h2 id="contributions">My Contributions &amp; Approach</h2>
+        <ul>
+          <li>Identified the multi-sheet lookup bottleneck during daily affiliation review work.</li>
+          <li>Built the Power Query cleaning and merging pipeline into Dataverse.</li>
+          <li>Developed the browser-based JavaScript search page and produced a sanitized public sample version.</li>
+        </ul>
+
+        <h2 id="limitations">Limitations &amp; Notes</h2>
+        <ul>
+          <li>The public GitHub version uses sample data; no employer or applicant data is published.</li>
+        </ul>
+      </article>
+
+      <aside class="case-sidebar" aria-label="Project links and navigation">
+        <div class="sidebar-box">
+          <h3>Links</h3>
+          <div class="btn-group">
+            <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/exceptionsDatabase_SearchPortal" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+            <a class="btn" style="width: 100%;" href="https://drive.google.com/file/d/1idUeVykxLUvIzHl4FQpl8xme_jfie2cT/view" target="_blank" rel="noopener noreferrer">Demo Video</a>
+          </div>
+        </div>
+        <div class="sidebar-box">
+          <h3>Other Case Studies</h3>
+          <ul class="toc-list">
+            <li><a href="zendesk-report-automation.html">Zendesk Report Automation</a></li>
+            <li><a href="ticket-routing.html">Support Ticket Routing</a></li>
+            <li><a href="8x8-zendesk-integration.html">8x8 &amp; Zendesk Simulator</a></li>
+            <li><a href="nyc-311-analytics.html">NYC 311 Analytics</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>Public versions use sample or public data.</span>
+      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="index.html">Overview</a></div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jay Magayanes | Business Automation, Data &amp; Internal Tools</title>
+  <meta name="description" content="Technical portfolio of Jay Magayanes: Power Query, Dataverse, Power Pages, Python, Node.js, Google Apps Script, and visual data analysis dashboards.">
+  <meta property="og:title" content="Jay Magayanes | Business Automation &amp; Data Tools">
+  <meta property="og:description" content="Practical automations, internal dashboards, and data analysis projects with real screenshots and public repositories.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Jay Magayanes Home">
+        <span class="brand-mark" aria-hidden="true">JM</span>
+        <span>Jay Magayanes</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
+        <a href="support.html">Customer Support</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero-band">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Technical, Automation &amp; Data Track</span>
+          <h1 class="hero-title">I turn messy business processes into reliable tools.</h1>
+          <p class="lead">
+            I build practical automations, internal portals, and data tools that replace repeated manual work with clean, searchable, auditable workflows.
+          </p>
+          <div class="btn-group" style="margin-top: 1.5rem;">
+            <a class="btn btn-primary" href="#projects">Case Studies &amp; Projects</a>
+            <a class="btn" href="#visual-gallery">Analytics &amp; BI Gallery</a>
+            <a class="btn btn-ghost" href="resume.pdf" download>Download Résumé</a>
+          </div>
+        </div>
+
+        <aside class="identity-card" aria-label="Profile summary">
+          <div class="identity-monogram" aria-hidden="true">JM</div>
+          <img class="portrait-photo" src="images/jay.jpg" alt="Portrait of Jay Magayanes" onerror="this.remove()">
+          <div class="identity-facts">
+            <strong>Jay Magayanes</strong>
+            <span>Automation &amp; Data Analysis</span>
+            <span><a href="https://github.com/jaymagayanes" target="_blank" rel="noopener noreferrer">github.com/jaymagayanes</a></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pipelines -->
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Workflow Architecture</span>
+          <h2>How the work flows</h2>
+          <p>Four automations built for workplace operations and support simulation, shown from input to output.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Exceptions search tool</h3>
+            <div data-flow="Six messy Excel sheets|Power Query cleans and merges|One Dataverse table|JavaScript search page"></div>
+            <p>Replaced a hard-to-search workbook. The team uses it every day.</p>
+          </article>
+
+          <article class="card">
+            <h3>Glossary dashboard on Alation</h3>
+            <div data-flow="Alation glossary terms|Power Pages dashboard|Overview, term tracker, quality view"></div>
+            <p>Adds an overview and quality tracking on top of what Alation already holds.</p>
+          </article>
+
+          <article class="card">
+            <h3>Ticket routing prototype</h3>
+            <div data-flow="New ticket|Rules set type and priority|Duplicate check|Suggested reply|Simulated CRM sync"></div>
+            <p>Rule-based, with no AI service involved. Built with Node.js and Express.</p>
+          </article>
+
+          <article class="card">
+            <h3>Call to ticket</h3>
+            <div data-flow="Call answered|Webhook fires|Zendesk ticket created|Event logged"></div>
+            <p>A simulator showing how a phone system and a ticketing tool can talk to each other.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies & Built Projects -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Featured Case Studies &amp; Builds</span>
+          <h2>Verified automation, support &amp; analytics projects</h2>
+          <p>Click any screenshot to enlarge it cleanly without cropping. Public versions use sample or public data.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="case-study" aria-pressed="false">Case Studies</button>
+          <button class="filter-btn" type="button" data-filter="workplace" aria-pressed="false">Workplace Tools</button>
+          <button class="filter-btn" type="button" data-filter="support-ops" aria-pressed="false">Support Ops</button>
+          <button class="filter-btn" type="button" data-filter="analytics" aria-pressed="false">Data &amp; Analytics</button>
+          <button class="filter-btn" type="button" data-filter="personal" aria-pressed="false">Personal &amp; Planned</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Exceptions Database -->
+          <article class="card" data-category="case-study workplace">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/exceptions-search.png" data-lightbox-alt="Exceptions Database Search Portal interface">
+              <img src="images/exceptions-search.png" alt="Exceptions Database Search Portal screenshot" loading="lazy">
+              <span class="shot-caption"><span>images/exceptions-search.png</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag tag-accent">Case Study</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">Dataverse</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <h3>Exceptions Database Search Portal</h3>
+            <p>Dataverse and JavaScript search page that replaced a six-sheet Excel workbook. Used daily by the team.</p>
+            <div class="card-footer">
+              <a href="exceptions-database.html">Full case study</a>
+              <a href="https://github.com/jaymagayanes/exceptionsDatabase_SearchPortal" target="_blank" rel="noopener noreferrer">Code</a>
+              <a href="https://drive.google.com/file/d/1idUeVykxLUvIzHl4FQpl8xme_jfie2cT/view" target="_blank" rel="noopener noreferrer">Demo video</a>
+            </div>
+          </article>
+
+          <!-- Zendesk Report Automation -->
+          <article class="card" data-category="case-study support-ops">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Zendesk Report Automation HTML summary">
+              <img src="images/zendesk-report.png" alt="Zendesk Report Automation summary screenshot" loading="lazy">
+              <span class="shot-caption"><span>images/zendesk-report.png</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag tag-accent">Case Study</span>
+              <span class="tag">Python</span>
+              <span class="tag">Zendesk</span>
+              <span class="tag">CSV &amp; HTML</span>
+            </div>
+            <h3>Zendesk Report Automation</h3>
+            <p>Python script that pulls Zendesk tickets and writes a CSV export and an HTML summary.</p>
+            <div class="card-footer">
+              <a href="zendesk-report-automation.html">Full case study</a>
+              <a href="https://github.com/jaymagayanes/Zendesk-Report-Automation" target="_blank" rel="noopener noreferrer">Code</a>
+              <a href="https://drive.google.com/file/d/1Zh8saF6_mLPYIuh7r8SaAE1vyEYfAZKY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo video</a>
+            </div>
+          </article>
+
+          <!-- Ticket Routing -->
+          <article class="card" data-category="case-study support-ops">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/routing-portal.png" data-lightbox-alt="Support Ticket Routing portal and admin views">
+              <img src="images/routing-portal.png" alt="Support Ticket Routing portal screenshot" loading="lazy">
+              <span class="shot-caption"><span>images/routing-portal.png</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag tag-accent">Case Study</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">Rule-Based</span>
+            </div>
+            <h3>Support Ticket Routing System</h3>
+            <p>Sorts, prioritizes, and routes tickets with fixed rules, duplicate checking, suggested replies, and simulated CRM sync.</p>
+            <div class="card-footer">
+              <a href="ticket-routing.html">Full case study</a>
+              <a href="https://github.com/jaymagayanes/ai_support" target="_blank" rel="noopener noreferrer">Code</a>
+              <a href="https://drive.google.com/file/d/1CHXhvatkTeQonBZUw5ubu4WGvb3ElQ5I/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo video</a>
+            </div>
+          </article>
+
+          <!-- 8x8 & Zendesk -->
+          <article class="card" data-category="case-study support-ops">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/8x8-dashboard.png" data-lightbox-alt="8x8 and Zendesk integration simulator dashboard">
+              <img src="images/8x8-dashboard.png" alt="8x8 and Zendesk simulator screenshot" loading="lazy">
+              <span class="shot-caption"><span>images/8x8-dashboard.png</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag tag-accent">Case Study</span>
+              <span class="tag">8x8</span>
+              <span class="tag">Zendesk</span>
+              <span class="tag">Webhooks</span>
+            </div>
+            <h3>8x8 and Zendesk Integration Simulator</h3>
+            <p>Shows an answered call firing a webhook, creating a Zendesk ticket, and logging the event.</p>
+            <div class="card-footer">
+              <a href="8x8-zendesk-integration.html">Full case study</a>
+              <a href="https://github.com/jaymagayanes/8x8-zendeskIntegration" target="_blank" rel="noopener noreferrer">Code</a>
+              <a href="https://drive.google.com/file/d/1argp2Fxxgs-8NRuDg1HkkqA9USlF2lA2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo video</a>
+            </div>
+          </article>
+
+          <!-- NYC 311 Analytics -->
+          <article class="card" data-category="case-study analytics">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/01_top_complaints.png" data-lightbox-alt="NYC 311 Analytics top complaints visualization">
+              <img src="images/01_top_complaints.png" alt="NYC 311 Analytics top complaints chart" loading="lazy">
+              <span class="shot-caption"><span>images/01_top_complaints.png (1 of 5 charts)</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag tag-accent">Analytics Case Study</span>
+              <span class="tag">5 Visuals</span>
+              <span class="tag">ZIP Package</span>
+            </div>
+            <h3>NYC 311 Analytics</h3>
+            <p>Five analytical views covering top complaints, daily volume, response by agency, hour/weekday heatmap, and response by borough, with downloadable project files.</p>
+            <div class="card-footer">
+              <a href="nyc-311-analytics.html">View all 5 charts</a>
+              <a href="downloads/nyc-311-analytics.zip" download>Download ZIP</a>
+            </div>
+          </article>
+
+          <!-- Alation Glossary Dashboard -->
+          <article class="card" data-category="workplace">
+            <div class="tag-list">
+              <span class="tag">Workplace Tool</span>
+              <span class="tag">Power Pages</span>
+              <span class="tag">Alation</span>
+            </div>
+            <h3>Alation Glossary Dashboard</h3>
+            <p>Power Pages dashboard built at Cambridge University Press &amp; Assessment to provide an overview, term tracker, and quality view on top of Alation glossary terms. No public link is available.</p>
+            <div class="card-footer">
+              <span>Built at work &middot; Confidential internal tool</span>
+            </div>
+          </article>
+
+          <!-- Google Apps Script Tools -->
+          <article class="card" data-category="personal">
+            <div class="tag-list">
+              <span class="tag">Personal Project</span>
+              <span class="tag">Google Apps Script</span>
+            </div>
+            <h3>Apps Script Tools</h3>
+            <p>Gmail cleanup automation scripts and a shared household budget tracker built for personal use with my wife.</p>
+            <div class="card-footer">
+              <span>Personal automation scripts</span>
+            </div>
+          </article>
+
+          <!-- Planned Automations -->
+          <article class="card card-muted" data-category="personal">
+            <div class="tag-list"><span class="tag">Planned</span></div>
+            <h3>Upcoming Automation Builds</h3>
+            <p>Three planned prototypes from my backlog: (1) Form to CRM and chat alert, (2) Invoice email parser to spreadsheet, and (3) Scheduled weekly report sender.</p>
+            <div class="card-footer">
+              <a href="https://github.com/jaymagayanes" target="_blank" rel="noopener noreferrer">Follow on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Analytics & Data Project Gallery (Remaining Verified Repository Screenshots) -->
+    <section class="section section-alt" id="visual-gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Repository Screenshot Archive</span>
+          <h2>Data dashboards &amp; visual project exhibits</h2>
+          <p>Screenshots preserved from this repository. Descriptions below reflect verified visual assets only; project write-ups marked pending will be expanded once README notes are added.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Power BI -->
+          <article class="card">
+            <div class="grid-2" style="gap: 0.65rem;">
+              <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_overview.png" data-lightbox-alt="Power BI Overview dashboard">
+                <img src="images/powerbi_overview.png" alt="Power BI overview dashboard screenshot" loading="lazy">
+                <span class="shot-caption"><span>Overview</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_agency.png" data-lightbox-alt="Power BI Agency view dashboard">
+                <img src="images/powerbi_agency.png" alt="Power BI agency dashboard screenshot" loading="lazy">
+                <span class="shot-caption"><span>Agency View</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+            </div>
+            <h3>Power BI Dashboards</h3>
+            <p>Two Power BI dashboard screens covering overview and agency-level slices.</p>
+            <p class="placeholder-note">[Details pending: Add dataset source and repository link if public.]</p>
+          </article>
+
+          <!-- Excel Dashboard -->
+          <article class="card">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/excel_dashboard.png" data-lightbox-alt="Excel Dashboard visual">
+              <img src="images/excel_dashboard.png" alt="Excel dashboard screenshot" loading="lazy">
+              <span class="shot-caption"><span>images/excel_dashboard.png</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <h3>Excel Dashboard</h3>
+            <p>Spreadsheet reporting layout and dashboard view.</p>
+            <p class="placeholder-note">[Details pending: Confirm workbook scope and summary.]</p>
+          </article>
+
+          <!-- Harborlight Data Project -->
+          <article class="card">
+            <div class="grid-3" style="gap: 0.55rem;">
+              <button type="button" class="shot-trigger" data-lightbox-src="images/harborlight-overview.png" data-lightbox-alt="Harborlight project overview">
+                <img src="images/harborlight-overview.png" alt="Harborlight overview screenshot" loading="lazy">
+                <span class="shot-caption"><span>Overview</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-src="images/harborlight-data-model.png" data-lightbox-alt="Harborlight data model">
+                <img src="images/harborlight-data-model.png" alt="Harborlight data model screenshot" loading="lazy">
+                <span class="shot-caption"><span>Data Model</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-src="images/Ingestion_Harborlight.png" data-lightbox-alt="Harborlight ingestion pipeline">
+                <img src="images/Ingestion_Harborlight.png" alt="Harborlight ingestion screenshot" loading="lazy">
+                <span class="shot-caption"><span>Ingestion</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+            </div>
+            <h3>Harborlight Data Project</h3>
+            <p>Three screens covering ingestion, data modeling, and overview views.</p>
+            <p class="placeholder-note">[Details pending: Add verified summary, stack, and repository link.]</p>
+          </article>
+
+          <!-- Education Data Project -->
+          <article class="card">
+            <div class="grid-3" style="gap: 0.55rem;">
+              <button type="button" class="shot-trigger" data-lightbox-src="images/edu-index.png" data-lightbox-alt="Education data project index">
+                <img src="images/edu-index.png" alt="Education data index screenshot" loading="lazy">
+                <span class="shot-caption"><span>Index</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-src="images/edu-matrix.png" data-lightbox-alt="Education data project matrix">
+                <img src="images/edu-matrix.png" alt="Education data matrix screenshot" loading="lazy">
+                <span class="shot-caption"><span>Matrix</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-src="images/edu-trends.png" data-lightbox-alt="Education data project trends">
+                <img src="images/edu-trends.png" alt="Education data trends screenshot" loading="lazy">
+                <span class="shot-caption"><span>Trends</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+            </div>
+            <h3>Education Data Project</h3>
+            <p>Three screens displaying index, matrix, and trend views.</p>
+            <p class="placeholder-note">[Details pending: Add verified summary, dataset details, and status.]</p>
+          </article>
+
+          <!-- Jargon Search & Graph -->
+          <article class="card">
+            <div class="grid-2" style="gap: 0.65rem;">
+              <button type="button" class="shot-trigger" data-lightbox-src="images/jargon-search.png" data-lightbox-alt="Jargon search interface">
+                <img src="images/jargon-search.png" alt="Jargon search interface screenshot" loading="lazy">
+                <span class="shot-caption"><span>Search</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+              <button type="button" class="shot-trigger" data-lightbox-src="images/jargon-graph.png" data-lightbox-alt="Jargon relationship graph">
+                <img src="images/jargon-graph.png" alt="Jargon graph screenshot" loading="lazy">
+                <span class="shot-caption"><span>Graph</span><span class="shot-zoom-badge">Expand</span></span>
+              </button>
+            </div>
+            <h3>Jargon Search &amp; Graph Project</h3>
+            <p>Search interface and graph view screenshots from the repository.</p>
+            <p class="placeholder-note">[Details pending: Add verified summary, stack, and repository link.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Experience -->
+    <section class="section">
+      <div class="wrap wrap-narrow">
+        <div class="section-head">
+          <span class="eyebrow">Experience Context</span>
+          <h2>Roles behind the automation &amp; data work</h2>
+          <p>See <a href="support.html">Customer Support</a> for full frontline support and QA details.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3>Data Analyst</h3>
+                <span class="timeline-org">Cambridge University Press &amp; Assessment</span>
+              </div>
+              <span class="timeline-date">Oct 2026 &ndash; Present</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Catalog data across systems and check that shared data is complete and up to date.</li>
+              <li>Built the Alation glossary dashboard in Power Pages.</li>
+              <li>Make simple reports and dashboards for leaders.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3>School Approval Officer</h3>
+                <span class="timeline-org">Cambridge University Press &amp; Assessment</span>
+              </div>
+              <span class="timeline-date">Mar 2025 &ndash; Sep 2026</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Reviewed school affiliation applications and followed up with other teams.</li>
+              <li>Built the exceptions database and JavaScript search page that replaced a six-sheet Excel file.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3>Technical Support Representative</h3>
+                <span class="timeline-org">Art Storefronts</span>
+              </div>
+              <span class="timeline-date">May 2024 &ndash; Dec 2024</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Fixed payment, domain, and email integration problems for artists selling online.</li>
+              <li>Checked API and webhook settings and wrote escalation reports for engineers.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-head">
+              <div>
+                <h3>Quality Analyst</h3>
+                <span class="timeline-org">TaskUs (Instagram)</span>
+              </div>
+              <span class="timeline-date">Sep 2020 &ndash; May 2024</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Audited moderation decisions against policy and reported gaps.</li>
+              <li>Helped improve training materials.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Contact</span>
+          <h2>Open to remote automation, data, and operations roles</h2>
+          <p>Philippines (UTC+8). Public project repositories use sample or public data.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="mailto:magayanesjesh@gmail.com">magayanesjesh@gmail.com</a>
+          <a class="btn" href="resume.pdf" download>Download Résumé</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/jaymagayanes/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/jaymagayanes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>Public versions of these projects use sample or public data.</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Customer Support</a>
+        <a href="mailto:magayanesjesh@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>
+  <script src="site.js"></script>
+</body>
+</html>
