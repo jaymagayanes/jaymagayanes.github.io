@@ -1455,3 +1455,19 @@ dialog.lightbox::backdrop {
 .lightbox-nav-btn[hidden] {
   display: none;
 }
+
+/* Clickable portrait (opens the existing screenshot lightbox) */
+.portrait-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.portrait-trigger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}

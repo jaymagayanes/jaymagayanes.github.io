@@ -65,7 +65,9 @@
 
         <aside class="identity-card" aria-label="Profile summary">
           <div class="identity-monogram" aria-hidden="true">JM</div>
-          <img class="portrait-photo" src="images/jay.jpg" alt="Portrait of Jay Magayanes" onerror="this.remove()">
+          <button type="button" class="portrait-trigger" data-lightbox-src="images/jay.jpg" data-lightbox-alt="Jay Magayanes" aria-label="Enlarge photo of Jay Magayanes">
+            <img class="portrait-photo" src="images/jay.jpg" alt="Portrait of Jay Magayanes" onerror="this.closest('.portrait-trigger').remove()">
+          </button>
           <div class="identity-facts">
             <strong>Jay Magayanes</strong>
             <span>Data Analysis &amp; Automation</span>
