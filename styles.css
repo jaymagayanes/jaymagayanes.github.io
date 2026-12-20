@@ -531,19 +531,12 @@ body.theme-light .site-nav .nav-cta {
 }
 
 .identity-card img.portrait-photo {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 55%;   /* keeps your face in frame */
-  border-radius: calc(var(--r-lg) - 6px);
-  margin-bottom: 1rem;
-}
-
-/* Hide the "JM" monogram only when the photo is present.
-   If the image fails and onerror removes it, the monogram returns. */
-.identity-card:has(.portrait-photo) .identity-monogram {
-  display: none;
+  z-index: 2;
 }
 
 .identity-facts {
@@ -1256,4 +1249,209 @@ dialog.lightbox::backdrop {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   New Components: Open-To Strip, At-a-Glance Row, Escalation Example,
+   Filter Status, and Lightbox Gallery Controls
+   ========================================================================== */
+
+/* Open-To Strip */
+.open-to-strip {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding-block: 1.05rem;
+}
+
+.open-to-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+}
+
+.open-to-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.open-to-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.open-to-list li {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+/* At-a-Glance Metrics Row */
+.glance-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-bottom: 2.5rem;
+}
+
+.glance-card {
+  padding: 1.25rem 1.35rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.glance-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.glance-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Primary Support Pathway Card Emphasis */
+.pathway-primary {
+  border-width: 2px;
+  border-color: var(--blue);
+  box-shadow: var(--shadow-md);
+}
+
+/* Sample Escalation Report Block */
+.escalation-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.escalation-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.escalation-head h3 {
+  font-size: 1.2rem;
+}
+
+.escalation-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.68rem;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.escalation-fields {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.escalation-field dt {
+  font-size: 0.79rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.escalation-field dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.escalation-field code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--surface-2);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.escalation-steps {
+  margin: 0.2rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.escalation-steps li {
+  margin-bottom: 0.25rem;
+}
+
+/* Filter Live Status */
+.filter-status {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: -0.75rem 0 1.25rem;
+  min-height: 1.4em;
+}
+
+/* Lightbox Gallery Controls */
+.lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--dark-muted);
+  margin-right: 0.25rem;
+}
+
+.lightbox-nav-btn {
+  min-height: 38px;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--dark-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-nav-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.lightbox-nav-btn[hidden] {
+  display: none;
 }

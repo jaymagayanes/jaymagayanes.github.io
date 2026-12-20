@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support Ticket Routing System | Case Study — Jay Magayanes</title>
-  <meta name="description" content="Case study: Rule-based Node.js and Express support ticket routing prototype built by Jay Magayanes.">
+  <title>Support Ticket Routing System | Case Study - Jay Magayanes</title>
+  <meta name="description" content="Case study by Jay Magayanes: rule-based Node.js and Express support ticket routing prototype with duplicate checks, suggested replies, and simulated CRM sync.">
+  <link rel="canonical" href="https://jaymagayanes.github.io/ticket-routing.html">
+  <meta property="og:title" content="Support Ticket Routing System | Case Study - Jay Magayanes">
+  <meta property="og:description" content="Deterministic Node.js and Express prototype that classifies, prioritizes, deduplicates, and routes support tickets without external AI services.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jaymagayanes.github.io/ticket-routing.html">
+  <meta property="og:image" content="https://jaymagayanes.github.io/images/routing-portal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support Ticket Routing System | Case Study - Jay Magayanes">
+  <meta name="twitter:description" content="Rule-based Node.js and Express support triage prototype built by Jay Magayanes.">
+  <meta name="twitter:image" content="https://jaymagayanes.github.io/images/routing-portal.png">
   <meta name="theme-color" content="#0f1722">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +31,10 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
-        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
         <a href="support.html">Customer Support</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
         <a href="index.html#contact">Contact</a>
-        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+        <a class="nav-cta" href="resume-data.pdf" download>Résumé (PDF)</a>
       </nav>
     </div>
   </header>
@@ -40,10 +50,10 @@
 
         <span class="eyebrow">Case Study &middot; Rule-Based Support Prototype</span>
         <h1 class="hero-title" style="max-width: 22ch;">Support Ticket Routing System</h1>
-        <p class="lead">Built with Node.js and Express to classify, prioritize, deduplicate, and route tickets using deterministic rules&mdash;with no AI service involved.</p>
+        <p class="lead">Built with Node.js and Express to classify, prioritize, deduplicate, and route tickets using deterministic rules, with no AI service involved.</p>
 
         <div class="btn-group" style="margin-top: 1.5rem;">
-          <a class="btn btn-primary" href="https://github.com/jaymagayanes/ai_support" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/support-ticket-routing" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
           <a class="btn" href="https://drive.google.com/file/d/1CHXhvatkTeQonBZUw5ubu4WGvb3ElQ5I/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch Demo Video</a>
         </div>
 
@@ -58,33 +68,41 @@
 
     <div class="wrap case-layout">
       <article class="case-article">
-        <h2 id="overview">Overview &amp; Business Problem</h2>
-        <p>Support queues slow down when incoming tickets require manual reading just to assign ticket type, urgency, duplicate status, and initial reply templates. This prototype automates those triage steps predictably using fixed rules.</p>
+        <h2 id="problem">Problem</h2>
+        <p>Support queues slow down when agents must read every incoming ticket manually just to set category, priority, duplicate status, and an initial reply template. Even simple keyword-based routing removes repetitive triage work and gets urgent issues in front of the right person sooner.</p>
 
         <h2 id="screenshots">Interface Screenshots</h2>
-        <div class="grid-2">
-          <button type="button" class="shot-trigger" data-lightbox-src="images/routing-portal.png" data-lightbox-alt="Support Ticket Routing portal interface">
+        <div class="grid-2" data-gallery="ticket-routing">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/routing-portal.png" data-lightbox-alt="Support Ticket Routing intake portal view">
             <img src="images/routing-portal.png" alt="Support Ticket Routing portal view screenshot">
-            <span class="shot-caption"><span>Portal View (images/routing-portal.png)</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Ticket intake portal</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
-          <button type="button" class="shot-trigger" data-lightbox-src="images/routing-admin.png" data-lightbox-alt="Support Ticket Routing admin dashboard">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/routing-admin.png" data-lightbox-alt="Support Ticket Routing admin triage queue">
             <img src="images/routing-admin.png" alt="Support Ticket Routing admin view screenshot">
-            <span class="shot-caption"><span>Admin View (images/routing-admin.png)</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Admin triage queue</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
         </div>
 
-        <h2 id="solution">Solution &amp; Data Flow</h2>
+        <h2 id="what-i-built">What I built</h2>
+        <p>I built a Node.js and Express web prototype with both a ticket submission view and an admin triage view.</p>
         <div data-flow="New ticket|Rules set type and priority|Duplicate check|Suggested reply|Simulated CRM sync"></div>
         <ul>
-          <li><strong>Rule-based classification &amp; priority:</strong> Deterministic rules evaluate ticket details with zero external AI dependencies.</li>
-          <li><strong>Duplicate detection:</strong> Checks for repeated submissions before routing.</li>
-          <li><strong>Suggested reply &amp; CRM sync simulation:</strong> Prepares response text and simulates syncing ticket context to a CRM.</li>
+          <li><strong>Rule-based classification and priority:</strong> Evaluates ticket text with deterministic rules and zero external AI dependencies.</li>
+          <li><strong>Duplicate detection:</strong> Flags repeated submissions before assigning queue placement.</li>
+          <li><strong>Suggested reply and CRM sync simulation:</strong> Prepares a starter response for the agent and simulates syncing context to a CRM record.</li>
         </ul>
 
-        <h2 id="limitations">Limitations &amp; Notes</h2>
+        <h2 id="improve-next">What I'd improve next</h2>
         <ul>
-          <li>Prototype environment simulates CRM synchronization locally rather than connecting to a live external CRM.</li>
-          <li>Uses fixed rules rather than an AI/NLP service.</li>
+          <li>Move routing rules from code into an editable JSON or database table so support leads can adjust keywords without redeploying.</li>
+          <li>Add SLA timers to the admin view so high-priority tickets visibly age as they approach response targets.</li>
+          <li>Replace the local CRM sync mock with a webhook adapter that posts to a real sandbox helpdesk.</li>
+        </ul>
+
+        <h2 id="limitations">Scope and Notes</h2>
+        <ul>
+          <li>The prototype simulates CRM synchronization locally rather than connecting to a live external CRM.</li>
+          <li>Triage uses fixed rules rather than an AI or NLP service.</li>
         </ul>
       </article>
 
@@ -92,8 +110,9 @@
         <div class="sidebar-box">
           <h3>Links</h3>
           <div class="btn-group">
-            <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/ai_support" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+            <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/support-ticket-routing" target="_blank" rel="noopener noreferrer">GitHub Code</a>
             <a class="btn" style="width: 100%;" href="https://drive.google.com/file/d/1CHXhvatkTeQonBZUw5ubu4WGvb3ElQ5I/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo Video</a>
+            <a class="btn btn-ghost" style="width: 100%;" href="resume-data.pdf" download>Data Résumé (PDF)</a>
           </div>
         </div>
         <div class="sidebar-box">
@@ -111,8 +130,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <span>Public versions use sample or public data.</span>
-      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="index.html">Overview</a></div>
+      <span>Jay Magayanes &middot; Remote, flexible hours (US, UK and APAC friendly) &middot; Public versions use sample or public data.</span>
+      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="support.html">Customer Support</a><a href="index.html">Overview</a></div>
     </div>
   </footer>
   <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>

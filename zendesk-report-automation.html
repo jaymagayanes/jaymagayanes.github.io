@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zendesk Report Automation | Case Study — Jay Magayanes</title>
-  <meta name="description" content="Case study: Python script built by Jay Magayanes that pulls Zendesk tickets and writes a CSV dataset and HTML summary.">
+  <title>Zendesk Report Automation | Case Study - Jay Magayanes</title>
+  <meta name="description" content="Case study by Jay Magayanes: Python script that pulls Zendesk tickets and outputs a structured CSV dataset and formatted HTML summary.">
+  <link rel="canonical" href="https://jaymagayanes.github.io/zendesk-report-automation.html">
+  <meta property="og:title" content="Zendesk Report Automation | Case Study - Jay Magayanes">
+  <meta property="og:description" content="Python reporting tool that pulls Zendesk tickets and generates a clean CSV export alongside a browser-ready HTML summary.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jaymagayanes.github.io/zendesk-report-automation.html">
+  <meta property="og:image" content="https://jaymagayanes.github.io/images/zendesk-report.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zendesk Report Automation | Case Study - Jay Magayanes">
+  <meta name="twitter:description" content="Python script generating CSV and HTML ticket reports from Zendesk data.">
+  <meta name="twitter:image" content="https://jaymagayanes.github.io/images/zendesk-report.png">
   <meta name="theme-color" content="#0f1722">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +31,10 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
-        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
         <a href="support.html">Customer Support</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
         <a href="index.html#contact">Contact</a>
-        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+        <a class="nav-cta" href="resume-data.pdf" download>Résumé (PDF)</a>
       </nav>
     </div>
   </header>
@@ -58,26 +68,34 @@
 
     <div class="wrap case-layout">
       <article class="case-article">
-        <h2 id="overview">Overview &amp; Business Problem</h2>
-        <p>Support teams often spend recurring time exporting Zendesk tickets and manually formatting updates for stakeholders. This Python script automates pulling ticket records and generating ready-to-share outputs in one step.</p>
+        <h2 id="problem">Problem</h2>
+        <p>Support teams often spend recurring time exporting Zendesk tickets, cleaning columns in a spreadsheet, and copying summary numbers into an update for leads or stakeholders. Doing this by hand each week invites copy-paste errors and eats into queue time.</p>
 
         <h2 id="screenshot">Report Output Screenshot</h2>
-        <button type="button" class="shot-trigger shot-trigger-natural" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Zendesk Report Automation HTML summary output">
+        <button type="button" class="shot-trigger shot-trigger-natural" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Automated Zendesk HTML summary report">
           <img src="images/zendesk-report.png" alt="Zendesk Report Automation HTML summary screenshot">
-          <span class="shot-caption"><span>images/zendesk-report.png</span><span class="shot-zoom-badge">Click to enlarge</span></span>
+          <span class="shot-caption"><span>Automated Zendesk HTML summary report</span><span class="shot-zoom-badge">Expand</span></span>
         </button>
 
-        <h2 id="solution">Solution &amp; Workflow</h2>
+        <h2 id="what-i-built">What I built</h2>
+        <p>I wrote a Python script that pulls ticket records and generates both a clean CSV dataset and a formatted HTML summary in a single run.</p>
         <div data-flow="Zendesk tickets|Python extraction &amp; formatting|CSV file + HTML summary"></div>
         <ul>
-          <li>Extracts ticket data via Python.</li>
-          <li>Writes a CSV file for spreadsheet filtering and analysis.</li>
-          <li>Generates a clean HTML summary report suitable for quick browser viewing.</li>
+          <li>Extracts ticket fields into a consistent structure using Python.</li>
+          <li>Outputs a CSV file ready for filtering or pivot tables in Excel.</li>
+          <li>Renders a standalone HTML summary report that opens directly in any browser.</li>
         </ul>
 
-        <h2 id="limitations">Limitations &amp; Notes</h2>
+        <h2 id="improve-next">What I'd improve next</h2>
         <ul>
-          <li>Public demonstration uses sample data rather than live production support records.</li>
+          <li>Add command-line date-range flags so leads can pull daily, weekly, or custom-window reports without editing code.</li>
+          <li>Support scheduled runs via GitHub Actions or cron to email or post the HTML summary automatically.</li>
+          <li>Add unit tests covering missing fields, empty queues, and API pagination edge cases.</li>
+        </ul>
+
+        <h2 id="limitations">Scope and Notes</h2>
+        <ul>
+          <li>The public demonstration uses sample data rather than live production support records.</li>
         </ul>
       </article>
 
@@ -87,6 +105,7 @@
           <div class="btn-group">
             <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/Zendesk-Report-Automation" target="_blank" rel="noopener noreferrer">GitHub Code</a>
             <a class="btn" style="width: 100%;" href="https://drive.google.com/file/d/1Zh8saF6_mLPYIuh7r8SaAE1vyEYfAZKY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo Video</a>
+            <a class="btn btn-ghost" style="width: 100%;" href="resume-data.pdf" download>Data Résumé (PDF)</a>
           </div>
         </div>
         <div class="sidebar-box">
@@ -104,8 +123,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <span>Public versions use sample or public data.</span>
-      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="index.html">Overview</a></div>
+      <span>Jay Magayanes &middot; Remote, flexible hours (US, UK and APAC friendly) &middot; Public versions use sample or public data.</span>
+      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="support.html">Customer Support</a><a href="index.html">Overview</a></div>
     </div>
   </footer>
   <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>

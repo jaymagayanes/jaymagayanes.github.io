@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NYC 311 Analytics | Data Case Study — Jay Magayanes</title>
-  <meta name="description" content="NYC 311 Analytics project gallery featuring five data visualizations and downloadable project archive.">
+  <title>NYC 311 Support Operations Analytics | Case Study - Jay Magayanes</title>
+  <meta name="description" content="Case study by Jay Magayanes: analyzed 884,765 NYC 311 service requests using Python, a star-schema PostgreSQL model, an Excel dashboard, and a Power BI report.">
+  <link rel="canonical" href="https://jaymagayanes.github.io/nyc-311-analytics.html">
+  <meta property="og:title" content="NYC 311 Support Operations Analytics | Case Study - Jay Magayanes">
+  <meta property="og:description" content="884,765 service requests modeled in PostgreSQL and analyzed across Python visualizations, Excel, and Power BI.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jaymagayanes.github.io/nyc-311-analytics.html">
+  <meta property="og:image" content="https://jaymagayanes.github.io/images/powerbi_overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NYC 311 Support Operations Analytics | Case Study - Jay Magayanes">
+  <meta name="twitter:description" content="Star-schema PostgreSQL model, Python charts, Excel dashboard, and Power BI report for 884,765 NYC 311 requests.">
+  <meta name="twitter:image" content="https://jaymagayanes.github.io/images/powerbi_overview.png">
   <meta name="theme-color" content="#0f1722">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-family='Georgia,serif' fill='%23e9b44c'%3EJM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +31,10 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="index.html">Overview</a>
-        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
         <a href="support.html">Customer Support</a>
+        <a href="automation.html" aria-current="page">Automation &amp; Data</a>
         <a href="index.html#contact">Contact</a>
-        <a class="nav-cta" href="resume.pdf" download>Résumé (PDF)</a>
+        <a class="nav-cta" href="resume-data.pdf" download>Résumé (PDF)</a>
       </nav>
     </div>
   </header>
@@ -35,62 +45,112 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a> <span aria-hidden="true">/</span>
           <a href="automation.html">Automation &amp; Data</a> <span aria-hidden="true">/</span>
-          <span aria-current="page">NYC 311 Analytics</span>
+          <span aria-current="page">NYC 311 Support Operations Analytics</span>
         </nav>
 
-        <span class="eyebrow">Data Analysis Exhibit &middot; 5 Visualizations</span>
-        <h1 class="hero-title" style="max-width: 22ch;">NYC 311 Analytics</h1>
-        <p class="lead">Five analytical charts exploring NYC 311 complaint categories, daily volume trends, agency response behavior, hour-by-weekday patterns, and borough-level response comparisons.</p>
+        <span class="eyebrow">Data Analytics Case Study &middot; 884,765 Requests</span>
+        <h1 class="hero-title" style="max-width: 24ch;">NYC 311 Support Operations Analytics</h1>
+        <p class="lead">Analyzed 884,765 public service requests using Python, a star-schema PostgreSQL model, an Excel dashboard, and a Power BI report.</p>
 
         <div class="btn-group" style="margin-top: 1.5rem;">
-          <a class="btn btn-primary" href="downloads/nyc-311-analytics.zip" download>Download Project Package (ZIP)</a>
-          <a class="btn" href="automation.html#visual-gallery">More Analytics Exhibits</a>
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/nyc-311-analytics" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+          <a class="btn" href="downloads/nyc-311-analytics.zip" download>Download Project Package (ZIP)</a>
+          <a class="btn" href="automation.html#projects">Back to All Projects</a>
+        </div>
+
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><span>Dataset Volume</span><strong>884,765 Service Requests</strong></div>
+          <div class="case-meta-item"><span>Data Model</span><strong>Star Schema (PostgreSQL)</strong></div>
+          <div class="case-meta-item"><span>Stack</span><strong>Python, PostgreSQL, Excel, Power BI</strong></div>
+          <div class="case-meta-item"><span>Outputs</span><strong>5 Charts, Excel &amp; Power BI</strong></div>
         </div>
       </div>
     </section>
 
     <div class="wrap case-layout">
       <article class="case-article">
-        <h2 id="overview">Overview</h2>
-        <p>This exhibit brings together the five NYC 311 visual outputs stored in this repository alongside the downloadable archive <code>downloads/nyc-311-analytics.zip</code>.</p>
-        <div class="placeholder-note">
-          <strong>[Details pending from project README]:</strong> Add verified tool stack, date range of the NYC 311 sample, and key observations from your repository README here without fabricating metrics.
+        <h2 id="problem">Problem</h2>
+        <p>Raw public service request logs contain hundreds of thousands of rows across complaint categories, agencies, boroughs, and timestamps. Answering basic support operations questions such as peak intake hours or agency response differences is slow and error-prone without a clean relational data model and repeatable views.</p>
+
+        <h2 id="what-i-built">What I built</h2>
+        <p>I analyzed 884,765 NYC 311 service requests using Python and PostgreSQL, organized the data into a star-schema SQL model, and delivered three analytical outputs:</p>
+        <div data-flow="884,765 NYC 311 requests|Python &amp; PostgreSQL star schema|5 Python charts + Excel + Power BI"></div>
+        <ul>
+          <li><strong>Star-schema SQL model (PostgreSQL):</strong> Separates service request facts from lookup dimensions so queries and BI tools stay fast and consistent.</li>
+          <li><strong>Python visual suite:</strong> Five focused charts examining complaint mix, daily demand, timing patterns, and response differences.</li>
+          <li><strong>Excel dashboard and Power BI report:</strong> Interactive overview and agency-level views for exploring request volume and turnaround.</li>
+        </ul>
+
+        <h2 id="what-i-looked-at">What I looked at</h2>
+        <ul>
+          <li><strong>Top complaints:</strong> Volume distribution across the most frequent service request categories.</li>
+          <li><strong>Daily volume:</strong> Request intake volume tracked day by day across the sample period.</li>
+          <li><strong>Response by agency:</strong> Comparison of response times across the responsible city agencies.</li>
+          <li><strong>Hour and weekday heatmap:</strong> Intake concentration by hour of day and day of week.</li>
+          <li><strong>Response by borough:</strong> Comparison of service request response metrics across New York City boroughs.</li>
+        </ul>
+
+        <h2 id="dashboards">Excel &amp; Power BI Outputs</h2>
+        <div class="grid-2" data-gallery="nyc-311">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/excel_dashboard.png" data-lightbox-alt="NYC 311 Excel operations dashboard">
+            <img src="images/excel_dashboard.png" alt="NYC 311 Excel operations dashboard screenshot" loading="lazy">
+            <span class="shot-caption"><span>Excel operations dashboard</span><span class="shot-zoom-badge">Expand</span></span>
+          </button>
+
+          <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_overview.png" data-lightbox-alt="NYC 311 Power BI overview report">
+            <img src="images/powerbi_overview.png" alt="NYC 311 Power BI overview report screenshot" loading="lazy">
+            <span class="shot-caption"><span>Power BI overview report</span><span class="shot-zoom-badge">Expand</span></span>
+          </button>
+
+          <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_agency.png" data-lightbox-alt="NYC 311 Power BI agency performance view">
+            <img src="images/powerbi_agency.png" alt="NYC 311 Power BI agency breakdown screenshot" loading="lazy">
+            <span class="shot-caption"><span>Power BI agency view</span><span class="shot-zoom-badge">Expand</span></span>
+          </button>
         </div>
 
-        <h2 id="gallery">Visualizations (Click Any Chart to Enlarge)</h2>
-        <div class="grid-2">
-          <button type="button" class="shot-trigger" data-lightbox-src="images/01_top_complaints.png" data-lightbox-alt="NYC 311 Analytics — 01 Top Complaints">
+        <h2 id="gallery">Python Analytical Charts</h2>
+        <div class="grid-2" data-gallery="nyc-311">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/01_top_complaints.png" data-lightbox-alt="NYC 311 top complaints chart">
             <img src="images/01_top_complaints.png" alt="NYC 311 top complaints chart" loading="lazy">
-            <span class="shot-caption"><span>01 &middot; Top Complaints</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Top complaints</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
 
-          <button type="button" class="shot-trigger" data-lightbox-src="images/02_daily_volume.png" data-lightbox-alt="NYC 311 Analytics — 02 Daily Volume">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/02_daily_volume.png" data-lightbox-alt="NYC 311 daily volume chart">
             <img src="images/02_daily_volume.png" alt="NYC 311 daily volume chart" loading="lazy">
-            <span class="shot-caption"><span>02 &middot; Daily Volume</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Daily volume</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
 
-          <button type="button" class="shot-trigger" data-lightbox-src="images/03_response_by_agency.png" data-lightbox-alt="NYC 311 Analytics — 03 Response by Agency">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/03_response_by_agency.png" data-lightbox-alt="NYC 311 response by agency chart">
             <img src="images/03_response_by_agency.png" alt="NYC 311 response by agency chart" loading="lazy">
-            <span class="shot-caption"><span>03 &middot; Response by Agency</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Response by agency</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
 
-          <button type="button" class="shot-trigger" data-lightbox-src="images/04_hour_weekday_heatmap.png" data-lightbox-alt="NYC 311 Analytics — 04 Hour and Weekday Heatmap">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/04_hour_weekday_heatmap.png" data-lightbox-alt="NYC 311 hour and weekday heatmap">
             <img src="images/04_hour_weekday_heatmap.png" alt="NYC 311 hour by weekday heatmap" loading="lazy">
-            <span class="shot-caption"><span>04 &middot; Hour &amp; Weekday Heatmap</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Hour and weekday heatmap</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
 
-          <button type="button" class="shot-trigger" data-lightbox-src="images/05_response_by_borough.png" data-lightbox-alt="NYC 311 Analytics — 05 Response by Borough">
+          <button type="button" class="shot-trigger" data-lightbox-src="images/05_response_by_borough.png" data-lightbox-alt="NYC 311 response by borough chart">
             <img src="images/05_response_by_borough.png" alt="NYC 311 response by borough chart" loading="lazy">
-            <span class="shot-caption"><span>05 &middot; Response by Borough</span><span class="shot-zoom-badge">Expand</span></span>
+            <span class="shot-caption"><span>Response by borough</span><span class="shot-zoom-badge">Expand</span></span>
           </button>
         </div>
+
+        <h2 id="improve-next">What I'd improve next</h2>
+        <ul>
+          <li>Automate incremental ingestion from the NYC Open Data API so the PostgreSQL warehouse refreshes on a schedule instead of relying on static exports.</li>
+          <li>Add automated data quality checks (null timestamps, negative durations, unmapped agencies) before loading records into the star schema.</li>
+          <li>Add documented SQL DDL scripts to the public GitHub repository alongside the downloadable project archive.</li>
+        </ul>
       </article>
 
       <aside class="case-sidebar" aria-label="Project download and navigation">
         <div class="sidebar-box">
-          <h3>Download</h3>
+          <h3>Download &amp; Links</h3>
           <div class="btn-group">
-            <a class="btn btn-primary" style="width: 100%;" href="downloads/nyc-311-analytics.zip" download>nyc-311-analytics.zip</a>
+            <a class="btn btn-primary" style="width: 100%;" href="https://github.com/jaymagayanes/nyc-311-analytics" target="_blank" rel="noopener noreferrer">GitHub Code</a>
+            <a class="btn" style="width: 100%;" href="downloads/nyc-311-analytics.zip" download>Project Archive (ZIP)</a>
+            <a class="btn btn-ghost" style="width: 100%;" href="resume-data.pdf" download>Data Résumé (PDF)</a>
           </div>
         </div>
         <div class="sidebar-box">
@@ -108,8 +168,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <span>Public versions use sample or public data.</span>
-      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="index.html">Overview</a></div>
+      <span>Jay Magayanes &middot; Remote, flexible hours (US, UK and APAC friendly) &middot; Public versions use sample or public data.</span>
+      <div class="footer-links"><a href="automation.html">Automation &amp; Data</a><a href="support.html">Customer Support</a><a href="index.html">Overview</a></div>
     </div>
   </footer>
   <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>

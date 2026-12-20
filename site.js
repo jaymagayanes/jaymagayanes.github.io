@@ -64,14 +64,24 @@
     });
   });
 
-  /* 3. Project Category Filtering */
+  /* 3. Project Category Filtering with aria-live Count */
   const filterButtons = document.querySelectorAll("[data-filter]");
   const filterCards = document.querySelectorAll("[data-category]");
+  const filterStatus = document.querySelector("[data-filter-status]");
 
   if (filterButtons.length && filterCards.length) {
+    const updateFilterStatus = (count) => {
+      if (!filterStatus) return;
+      const noun = count === 1 ? "project" : "projects";
+      filterStatus.textContent = `Showing ${count} ${noun}`;
+    };
+
+    updateFilterStatus(filterCards.length);
+
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const target = button.dataset.filter;
+        let visibleCount = 0;
 
         filterButtons.forEach((btn) => {
           btn.setAttribute("aria-pressed", String(btn === button));
@@ -81,12 +91,15 @@
           const categories = (card.dataset.category || "").split(/\s+/);
           const match = target === "all" || categories.includes(target);
           card.classList.toggle("is-hidden", !match);
+          if (match) visibleCount += 1;
         });
+
+        updateFilterStatus(visibleCount);
       });
     });
   }
 
-  /* 4. Accessible Screenshot Lightbox */
+  /* 4. Accessible Screenshot Lightbox with Gallery Arrow-Key Navigation */
   const shotTriggers = document.querySelectorAll("[data-lightbox-src]");
   if (shotTriggers.length) {
     const dialog = document.createElement("dialog");
@@ -95,7 +108,12 @@
     dialog.innerHTML = `
       <div class="lightbox-bar">
         <p class="lightbox-caption"></p>
-        <button type="button" class="lightbox-close">Close &times;</button>
+        <div class="lightbox-actions">
+          <span class="lightbox-counter" hidden></span>
+          <button type="button" class="lightbox-nav-btn" data-lb-prev aria-label="Previous screenshot" hidden>&larr; Prev</button>
+          <button type="button" class="lightbox-nav-btn" data-lb-next aria-label="Next screenshot" hidden>Next &rarr;</button>
+          <button type="button" class="lightbox-close">Close &times;</button>
+        </div>
       </div>
       <img class="lightbox-img" src="" alt="">
     `;
@@ -103,20 +121,59 @@
 
     const lbImg = dialog.querySelector(".lightbox-img");
     const lbCaption = dialog.querySelector(".lightbox-caption");
+    const lbCounter = dialog.querySelector(".lightbox-counter");
+    const lbPrev = dialog.querySelector("[data-lb-prev]");
+    const lbNext = dialog.querySelector("[data-lb-next]");
     const lbClose = dialog.querySelector(".lightbox-close");
+
     let lastTrigger = null;
+    let currentGallery = [];
+    let currentIndex = 0;
+
+    const renderSlide = (index) => {
+      if (!currentGallery.length) return;
+      currentIndex = (index + currentGallery.length) % currentGallery.length;
+      const activeTrigger = currentGallery[currentIndex];
+      const altText = activeTrigger.dataset.lightboxAlt || "Project screenshot";
+
+      lbImg.src = activeTrigger.dataset.lightboxSrc;
+      lbImg.alt = altText;
+      lbCaption.textContent = altText;
+
+      const hasMultiple = currentGallery.length > 1;
+      lbCounter.hidden = !hasMultiple;
+      lbPrev.hidden = !hasMultiple;
+      lbNext.hidden = !hasMultiple;
+      if (hasMultiple) {
+        lbCounter.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
+      }
+    };
+
+    const getGalleryItems = (trigger) => {
+      const galleryEl = trigger.closest("[data-gallery]");
+      if (!galleryEl) return [trigger];
+
+      const galleryName = galleryEl.dataset.gallery;
+      if (galleryName) {
+        return Array.from(
+          document.querySelectorAll(`[data-gallery="${galleryName}"] [data-lightbox-src]`)
+        );
+      }
+
+      return Array.from(galleryEl.querySelectorAll("[data-lightbox-src]"));
+    };
 
     const closeDialog = () => {
       if (dialog.open) dialog.close();
-      if (lastTrigger) lastTrigger.focus();
     };
 
     shotTriggers.forEach((trigger) => {
       trigger.addEventListener("click", () => {
         lastTrigger = trigger;
-        lbImg.src = trigger.dataset.lightboxSrc;
-        lbImg.alt = trigger.dataset.lightboxAlt || "Project screenshot";
-        lbCaption.textContent = trigger.dataset.lightboxAlt || "";
+        currentGallery = getGalleryItems(trigger);
+        const startIndex = Math.max(0, currentGallery.indexOf(trigger));
+        renderSlide(startIndex);
+
         if (typeof dialog.showModal === "function") {
           dialog.showModal();
           lbClose.focus();
@@ -124,12 +181,33 @@
       });
     });
 
+    lbPrev.addEventListener("click", () => renderSlide(currentIndex - 1));
+    lbNext.addEventListener("click", () => renderSlide(currentIndex + 1));
     lbClose.addEventListener("click", closeDialog);
+
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) closeDialog();
     });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (!dialog.open || currentGallery.length <= 1) return;
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        renderSlide(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        renderSlide(currentIndex + 1);
+      }
+    });
+
     dialog.addEventListener("close", () => {
       lbImg.removeAttribute("src");
+      currentGallery = [];
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     });
   }
 
