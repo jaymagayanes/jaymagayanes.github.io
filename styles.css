@@ -218,20 +218,33 @@ body.theme-light .site-header {
 }
 
 .brand-mark {
+  --mark-bg: var(--dark-surface-2);
   display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: var(--dark-surface-2);
+  background: var(--mark-bg);
   border: 1px solid var(--dark-border);
   color: var(--gold);
   font-size: 0.88rem;
   font-weight: 600;
+  overflow: hidden;
+}
+
+.brand-mark svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.cat-cutout {
+  fill: var(--mark-bg);
 }
 
 body.theme-light .brand-mark {
-  background: var(--blue-soft);
+  --mark-bg: var(--blue-soft);
+  background: var(--mark-bg);
   border-color: var(--light-border);
   color: var(--blue);
 }
@@ -516,11 +529,12 @@ body.theme-light .site-nav .nav-cta {
 }
 
 .identity-monogram {
+  --mark-bg: var(--surface-2);
   width: 92px;
   height: 92px;
   margin: 0 auto 1rem;
   border-radius: 50%;
-  background-color: var(--surface-2);
+  background-color: var(--mark-bg);
   border: 2px solid var(--accent);
   display: grid;
   place-items: center;
@@ -528,6 +542,13 @@ body.theme-light .site-nav .nav-cta {
   font-size: 1.85rem;
   font-weight: 600;
   color: var(--accent);
+  overflow: hidden;
+}
+
+.identity-monogram svg {
+  width: 60px;
+  height: 60px;
+  display: block;
 }
 
 .identity-card img.portrait-photo {
@@ -1514,6 +1535,7 @@ dialog.lightbox::backdrop {
   box-shadow: var(--shadow-md);
 }
 
+.cert-badge-frame,
 .cert-badge-trigger {
   display: flex;
   align-items: center;
@@ -1523,6 +1545,9 @@ dialog.lightbox::backdrop {
   border-radius: var(--r-sm);
   border: 1px solid var(--border);
   background-color: var(--surface-2);
+}
+
+.cert-badge-trigger {
   cursor: zoom-in;
   transition: border-color 0.15s ease;
 }
@@ -1692,3 +1717,73 @@ dialog.lightbox::backdrop {
   border-top: 0;
 }
 
+/* Building Next (Planned Ideas) */
+.planned-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .planned-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .planned-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.planned-card {
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.planned-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.planned-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  flex: none;
+}
+
+.planned-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.planned-card h3 {
+  font-size: 1.05rem;
+  margin: 0.1rem 0 0;
+}
+
+.planned-line {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+.planned-line strong {
+  color: var(--ink);
+  font-weight: 600;
+}
