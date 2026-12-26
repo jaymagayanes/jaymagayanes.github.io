@@ -2,18 +2,16 @@
 
 Static portfolio site for Jay Magayanes, hosted on GitHub Pages at `https://jaymagayanes.github.io/`.
 
-It presents 8+ years of customer support, technical support, and quality assurance experience alongside data analysis and workflow automation projects.
+It shares customer support, technical support and quality work since 2018, plus small data and tool projects.
 
 ## Pages
 
-- `index.html` — Overview, target roles, key numbers, pathways to support and data work, and contact details.
-- `support.html` — Customer support, Tier 1/Tier 2 troubleshooting, sample engineering escalation format, work timeline, and support tools.
-- `automation.html` — Automation pipelines, filterable project gallery, data analytics exhibits, and technical experience.
-- `exceptions-database.html` — Case study: consolidating six Excel sheets into Dataverse and a JavaScript search portal.
-- `zendesk-report-automation.html` — Case study: Python script exporting Zendesk tickets to CSV and HTML summary reports.
-- `ticket-routing.html` — Case study: rule-based Node.js and Express support ticket triage prototype.
-- `8x8-zendesk-integration.html` — Case study: webhook simulator connecting answered 8x8 calls to Zendesk ticket creation.
-- `nyc-311-analytics.html` — Case study: analysis of 884,765 NYC 311 service requests across PostgreSQL, Python, Excel, and Power BI.
+- `index.html` — Home page with intro, roles, featured projects, certificates, work history and contact links.
+- `support.html` — Support work, sample bug note, work history and tools.
+- `automation.html` — Data and tool projects with filters and work history.
+- `zendesk-report-automation.html` — Python script that saves Zendesk tickets as CSV and HTML.
+- `nyc-311-analytics.html` — Analysis of 884,765 NYC 311 service requests with PostgreSQL, Python, Excel and Power BI.
+- `mori-leaf-emails.html` — Three sample HTML emails for a made-up matcha shop.
 
 ## Run Locally
 
