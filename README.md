@@ -8,7 +8,7 @@ It shares customer support, technical support and quality work since 2018, plus 
 
 - `index.html` — Home page with intro, roles, featured projects, certificates, work history and contact links.
 - `support.html` — Support work, sample bug note, work history and tools.
-- `automation.html` — Data and tool projects with filters and work history.
+- `automation.html` — Data, tool and n8n workflow projects with filters and work history.
 - `zendesk-report-automation.html` — Python script that saves Zendesk tickets as CSV and HTML.
 - `nyc-311-analytics.html` — Analysis of 884,765 NYC 311 service requests with PostgreSQL, Python, Excel and Power BI.
 - `mori-leaf-emails.html` — Three sample HTML emails for a made-up matcha shop.

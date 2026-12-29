@@ -58,7 +58,7 @@
             <a class="btn btn-ghost" href="support.html">Support work</a>
           </div>
           <div class="hero-meta">
-            <span><strong>Tools:</strong> Python, SQL, Power BI, Excel, Node.js</span>
+            <span><strong>Tools:</strong> n8n, Python, SQL, Power BI, Excel, Node.js</span>
           </div>
         </div>
 
@@ -82,10 +82,28 @@
         <div class="section-head">
           <span class="eyebrow">How they work</span>
           <h2>Simple steps from start to finish</h2>
-          <p>Two examples from my work and side projects.</p>
+          <p>Five examples from my work and side projects.</p>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2 grid-2-even">
+          <article class="card">
+            <h3>Invoice to sheet</h3>
+            <div data-flow="Upload PDF|Gemini reads it|Code checks math and duplicates|Google Sheets row|Gmail alert if review is needed"></div>
+            <p>Reads PDF invoices into a sheet. Flags math errors and blocks duplicates.</p>
+          </article>
+
+          <article class="card">
+            <h3>Inquiry handler</h3>
+            <div data-flow="Contact form|Validate and 24h duplicate check|Gemini sorts it|Google Sheets|Gmail alert"></div>
+            <p>Sorts sales, support and billing messages, logs them and sends an email alert.</p>
+          </article>
+
+          <article class="card">
+            <h3>Lead and ticket workflow</h3>
+            <div data-flow="Webhook|Rules sort it|Gemini for unclear messages|Supabase|Email approval for risky actions"></div>
+            <p>Sorts leads and tickets. A person approves risky requests. Actions are simulated.</p>
+          </article>
+
           <article class="card">
             <h3>Glossary dashboard on Alation</h3>
             <div data-flow="Alation glossary terms|Power Pages dashboard|Overview, term tracker, quality view"></div>
@@ -112,6 +130,7 @@
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="n8n" aria-pressed="false">n8n Workflows</button>
           <button class="filter-btn" type="button" data-filter="case-study" aria-pressed="false">Case Studies</button>
           <button class="filter-btn" type="button" data-filter="workplace" aria-pressed="false">Workplace Tools</button>
           <button class="filter-btn" type="button" data-filter="support-ops" aria-pressed="false">Support Ops</button>
@@ -121,6 +140,61 @@
         <p class="filter-status" aria-live="polite" data-filter-status></p>
 
         <div class="grid-2">
+          <!-- Invoice PDF to Google Sheets -->
+          <article class="card" data-category="n8n">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/invoice-workflow.png" data-lightbox-alt="Invoice PDF to Google Sheets n8n workflow diagram">
+              <img src="images/invoice-workflow.png" alt="Invoice PDF to Google Sheets n8n workflow diagram showing PDF upload, validation, Gemini reading, duplicate check, Google Sheets row, and Gmail review alert" loading="lazy" onerror="this.closest('.shot-trigger').remove()">
+              <span class="shot-caption"><span>Invoice PDF to Google Sheets workflow</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag">n8n</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Gmail</span>
+            </div>
+            <h3>Invoice PDF to Google Sheets</h3>
+            <p>Reads PDF invoices into a sheet. Flags math errors and blocks duplicates.</p>
+            <div class="card-footer">
+              <a href="https://github.com/jaymagayanes/invoice-to-sheet-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </article>
+
+          <!-- Customer Inquiry Handler -->
+          <article class="card" data-category="n8n support-ops">
+            <button type="button" class="shot-trigger" data-lightbox-src="images/inquiry-workflow.png" data-lightbox-alt="Customer Inquiry Handler n8n workflow diagram">
+              <img src="images/inquiry-workflow.png" alt="Customer Inquiry Handler n8n workflow diagram showing contact form webhook, validation and 24-hour duplicate check, Gemini sorting, Google Sheets row, and Gmail alert" loading="lazy" onerror="this.closest('.shot-trigger').remove()">
+              <span class="shot-caption"><span>Customer Inquiry Handler workflow</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
+            <div class="tag-list">
+              <span class="tag">n8n</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Gmail</span>
+            </div>
+            <h3>Customer Inquiry Handler</h3>
+            <p>Sorts sales, support and billing messages, logs them and sends an email alert.</p>
+            <div class="card-footer">
+              <a href="https://github.com/jaymagayanes/inquiry-handler-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </article>
+
+          <!-- Lead and Ticket Workflow -->
+          <article class="card" data-category="n8n support-ops">
+            <div data-flow="Webhook|Rules sort it|Gemini for unclear messages|Supabase|Email approval for risky actions"></div>
+            <div class="tag-list">
+              <span class="tag">n8n</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Gmail</span>
+              <span class="tag tag-accent">Testing in progress</span>
+            </div>
+            <h3>Lead and Ticket Workflow</h3>
+            <p>Sorts leads and tickets. A person approves risky requests. Actions are simulated.</p>
+            <div class="card-footer">
+              <a href="https://github.com/jaymagayanes/lead-ticket-demo" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
+          </article>
+
           <!-- Zendesk Report Automation -->
           <article class="card" data-category="case-study support-ops">
             <button type="button" class="shot-trigger" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Zendesk Report Automation HTML summary output">
@@ -287,30 +361,6 @@
             <h3>Recall checker</h3>
             <p class="planned-line"><strong>Problem:</strong> Checking products for recalls by hand takes time.</p>
             <p class="planned-line"><strong>Plan:</strong> Check a product list against US recall data.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Invoice to sheet</h3>
-            <p class="planned-line"><strong>Problem:</strong> Copying PDF invoice details into a sheet is slow.</p>
-            <p class="planned-line"><strong>Plan:</strong> Read key lines from PDFs to cut down typing.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Inbox sorter</h3>
-            <p class="planned-line"><strong>Problem:</strong> Shared inboxes get cluttered and slow to sort.</p>
-            <p class="planned-line"><strong>Plan:</strong> Tag and route customer emails automatically.</p>
           </article>
 
           <article class="planned-card">
