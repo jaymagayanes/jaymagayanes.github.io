@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice to Sheet | Jay Magayanes</title>
+  <meta name="description" content="Turns uploaded PDF invoices into structured Google Sheets rows, checks for duplicates and math errors, and sends Gmail alerts when something needs review.">
+  <link rel="canonical" href="https://jaymagayanes.github.io/project-invoice.html">
+  <meta property="og:title" content="Invoice to Sheet | Jay Magayanes">
+  <meta property="og:description" content="Turns uploaded PDF invoices into structured Google Sheets rows, checks for duplicates and math errors, and sends Gmail alerts when something needs review.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaymagayanes.github.io/project-invoice.html">
+  <meta property="og:image" content="https://jaymagayanes.github.io/images/projects/invoice/01.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Invoice to Sheet | Jay Magayanes">
+  <meta name="twitter:description" content="Turns uploaded PDF invoices into structured Google Sheets rows, checks for duplicates and math errors, and sends Gmail alerts when something needs review.">
+  <meta name="twitter:image" content="https://jaymagayanes.github.io/images/projects/invoice/01.png">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 52 V34 L15 14 Q16 11 19 13 L28 24 H36 L45 13 Q48 11 49 14 L52 34 V52 Z' fill='%23e9b44c'/%3E%3Ccircle cx='24' cy='37' r='4.2' fill='%230f1722'/%3E%3Ccircle cx='40' cy='37' r='4.2' fill='%230f1722'/%3E%3Cpath d='M29.5 42.5 H34.5 L32 45.5 Z' fill='%230f1722'/%3E%3Crect x='7' y='50' width='50' height='4' rx='2' fill='%23e9b44c'/%3E%3Crect x='15' y='46' width='11' height='8' rx='4' fill='%23e9b44c' stroke='%230f1722' stroke-width='2.5'/%3E%3Crect x='38' y='46' width='11' height='8' rx='4' fill='%23e9b44c' stroke='%230f1722' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" data-mermaid-cdn="true" defer onerror="this.dataset.failed='true'"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Jay Magayanes Home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 52 V34 L15 14 Q16 11 19 13 L28 24 H36 L45 13 Q48 11 49 14 L52 34 V52 Z" fill="currentColor"/><circle class="cat-cutout" cx="24" cy="37" r="4.2"/><circle class="cat-cutout" cx="40" cy="37" r="4.2"/><path class="cat-cutout" d="M29.5 42.5 H34.5 L32 45.5 Z"/><rect x="7" y="50" width="50" height="4" rx="2" fill="currentColor"/><rect x="15" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/><rect x="38" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/></svg></span>
+        <span>Jay Magayanes</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a class="nav-cta" href="index.html#contact">Let's connect</a>
+        <div class="resume-menu" data-resume-menu>
+          <button class="nav-resume-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="resume-menu-nav">
+            <span>Résumé</span>
+            <svg class="resume-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="resume-dropdown" id="resume-menu-nav" role="menu" hidden>
+            <a href="resume-data.pdf" role="menuitem" download>Data and automation</a>
+            <a href="resume-support.pdf" role="menuitem" download>Customer support</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Title and one line on the problem -->
+    <section class="project-header">
+      <div class="wrap">
+        <a class="project-back" href="index.html">&larr; Recent Projects</a>
+        <h1 class="project-title">Invoice to Sheet</h1>
+        <p class="project-problem">Turns uploaded PDF invoices into structured Google Sheets rows, checks for duplicates and math errors, and sends Gmail alerts when something needs review.</p>
+      </div>
+    </section>
+
+    <!-- 2. Screenshots -->
+    <section class="project-section" id="screenshots" aria-labelledby="screenshots-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="screenshots-heading">Screenshots</h2>
+          <p>Click any screenshot to enlarge it. Use Next, Previous, or arrow keys to move through them.</p>
+        </div>
+
+        <div class="project-shots" data-gallery="invoice">
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/01.png" data-lightbox-alt="01 Main workflow" aria-label="Enlarge 01 Main workflow">
+              <img src="images/projects/invoice/01.png" alt="01 Main workflow showing invoice ingestion and Google Sheets updates" data-fallback-title="01 Main workflow">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>01 Main workflow</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/02.png" data-lightbox-alt="02 Upload form" aria-label="Enlarge 02 Upload form">
+              <img src="images/projects/invoice/02.png" alt="02 Upload form showing the 5 MB PDF limit and fake-invoice demo rule" data-fallback-title="02 Upload form" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>02 Upload form</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/03.png" data-lightbox-alt="03 Normal invoice" aria-label="Enlarge 03 Normal invoice">
+              <img src="images/projects/invoice/03.png" alt="03 Normal invoice appended as one row in Google Sheets" data-fallback-title="03 Normal invoice" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>03 Normal invoice</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/04.png" data-lightbox-alt="04 Duplicate" aria-label="Enlarge 04 Duplicate">
+              <img src="images/projects/invoice/04.png" alt="04 Duplicate invoice flagged or skipped instead of double-posting" data-fallback-title="04 Duplicate" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>04 Duplicate</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/05.png" data-lightbox-alt="05 Wrong total" aria-label="Enlarge 05 Wrong total">
+              <img src="images/projects/invoice/05.png" alt="05 Wrong total routed to validation failure" data-fallback-title="05 Wrong total" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>05 Wrong total</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/06.png" data-lightbox-alt="06 Missing invoice number" aria-label="Enlarge 06 Missing invoice number">
+              <img src="images/projects/invoice/06.png" alt="06 Missing invoice number triggering error handling" data-fallback-title="06 Missing invoice number" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>06 Missing invoice number</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/invoice/07.png" data-lightbox-alt="07 Error handling" aria-label="Enlarge 07 Error handling">
+              <img src="images/projects/invoice/07.png" alt="07 Error handling workflow capturing failures while valid records appear in the sheet" data-fallback-title="07 Error handling" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>07 Error handling</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Flow diagrams -->
+    <section class="project-section project-section-alt" id="flow-diagrams" aria-labelledby="diagrams-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="diagrams-heading">Flow diagrams</h2>
+          <p>Scroll sideways inside the box on smaller screens.</p>
+        </div>
+
+        <div class="diagram-stack">
+          <article class="diagram-card">
+            <h3>High-Level Workflow Diagram</h3>
+            <div class="diagram-scroll">
+              <pre class="mermaid-source">flowchart TD
+  Form["Form Trigger: Upload PDF Invoice"] --&gt; Meta["Check File Metadata"]
+  Meta --&gt; MetaOK{"Valid PDF metadata &amp; size hint?"}
+  MetaOK --&gt;|"No"| EndBadMeta["Form Ending: Invalid File"]
+  MetaOK --&gt;|"Yes"| B64["Extract PDF to Base64"]
+  B64 --&gt; Verify["Verify %PDF- Signature, &gt;= 64 B, &lt;= 5 MB"]
+  Verify --&gt; PdfOK{"Real PDF &lt;= 5 MB?"}
+  PdfOK --&gt;|"No"| EndBadPdf["Form Ending: Invalid PDF"]
+  PdfOK --&gt;|"Yes"| Gemini["HTTP Request: gemini-3.5-flash-lite&lt;br/&gt;timeout 20s, retry x3"]
+
+  Gemini --&gt;|"Success or error after retries"| Parse["Parse &amp; Validate Invoice&lt;br/&gt;ISO 4217, dates, amounts, math, sanitize"]
+  Parse --&gt; Read["Google Sheets: Read Existing Invoices&lt;br/&gt;alwaysOutputData: true, retry x3"]
+
+  Read --&gt;|"Error"| ReadErr["Build Read Error Info (redacted)"]
+  ReadErr --&gt; EndReadErr["Form Ending: Sheets Read Error"]
+  EndReadErr --&gt; StopRead["Stop And Error -&gt; Error Workflow"]
+
+  Read --&gt;|"Rows or empty sheet"| Dup["Check Duplicate&lt;br/&gt;dedupe_key or supplier + invoice_number"]
+  Dup --&gt; IsDup{"Duplicate found?"}
+  IsDup --&gt;|"Yes"| EndDup["Form Ending: Duplicate"]
+  IsDup --&gt;|"No"| Save["Google Sheets: Save Invoice to Sheet&lt;br/&gt;appendOrUpdate on dedupe_key, RAW, retry x3"]
+
+  Save --&gt;|"Error"| SaveErr["Build Save Error Info (redacted)"]
+  SaveErr --&gt; EndSaveErr["Form Ending: Sheets Save Error"]
+  EndSaveErr --&gt; StopSave["Stop And Error -&gt; Error Workflow"]
+
+  Save --&gt;|"Saved"| NeedsRev{"status == Needs review?"}
+  NeedsRev --&gt;|"No: OK"| EndOK["Form Ending: Saved OK"]
+  NeedsRev --&gt;|"Yes"| Gmail["Gmail: Send Review Alert&lt;br/&gt;retry x2, continueErrorOutput"]
+  Gmail --&gt;|"Sent"| EndRev["Form Ending: Saved - Needs review"]
+  Gmail --&gt;|"Failed"| EndRevNoMail["Form Ending: Saved - No Email"]
+
+  subgraph ErrWF["Separate Error Workflow: Demo - Invoice Error Handler"]
+    ErrTrig["Error Trigger"] --&gt; ExtractErr["Extract Real Failed Node (redacted)"]
+    ExtractErr --&gt; ErrMail["Gmail: Send Error Alert Email&lt;br/&gt;retry x3"]
+  end
+
+  StopRead -.-&gt; ErrTrig
+  StopSave -.-&gt; ErrTrig</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tools table -->
+    <section class="project-section" id="tools" aria-labelledby="tools-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="tools-heading">Tools</h2>
+        </div>
+
+        <div class="table-scroll">
+          <table class="tools-table">
+            <thead>
+              <tr>
+                <th scope="col">Technology</th>
+                <th scope="col">Role in This Project</th>
+                <th scope="col">Reason for Selection</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>n8n Cloud (<code>executionOrder: "v1"</code>)</td>
+                <td>Hosts the form trigger, workflow logic, retries, and error workflow</td>
+                <td>Low-code orchestration with native Form Trigger, error outputs, and n8n v3 <code>alwaysOutputData</code> multi-output handling</td>
+              </tr>
+              <tr>
+                <td>Google Gemini API (<code>gemini-3.5-flash-lite</code>)</td>
+                <td>Extracts structured invoice JSON directly from inline PDF bytes</td>
+                <td>Supports native PDF input, fast low-cost inference, <code>thinkingConfig</code>, and strict <code>responseSchema</code></td>
+              </tr>
+              <tr>
+                <td>JavaScript (n8n Code Nodes)</td>
+                <td>Validates PDF bytes, parses AI output, enforces rules, detects duplicates, and sanitizes text</td>
+                <td>Deterministic business logic avoids relying on an LLM to validate its own output</td>
+              </tr>
+              <tr>
+                <td>Google Sheets (<code>googleSheets</code> v4.7)</td>
+                <td>Reads existing invoices and stores processed rows in the <code>Invoices</code> tab</td>
+                <td>Familiar spreadsheet interface for small businesses; supports <code>appendOrUpdate</code> and <code>RAW</code> cell formatting</td>
+              </tr>
+              <tr>
+                <td>Gmail (<code>gmail</code> v2.1)</td>
+                <td>Sends plain-text review alerts and error workflow notifications</td>
+                <td>Straightforward email alerting without introducing extra chat platforms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Limits and next steps -->
+    <section class="project-section project-section-alt" id="limits" aria-labelledby="limits-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="limits-heading">Limits and next steps</h2>
+        </div>
+
+        <ul class="limits-list">
+          <li>Portfolio demo for fake/synthetic invoice data only, not for real financial documents.</li>
+          <li>Handles one PDF per submission, skips line-item extraction, and has no form login.</li>
+          <li>The 5 MB limit is enforced after upload and before calling Gemini.</li>
+          <li>Google Sheets does not lock rows, so simultaneous uploads of the same invoice can pass the duplicate check. Next: use PostgreSQL or Supabase with a unique constraint.</li>
+          <li>On Google Sheets error paths, <code>Stop And Error</code> can make n8n show a generic error page instead of the custom form message. Next: move processing into an async sub-workflow.</li>
+          <li>Omitting <code>due_date</code> does not flag review; printed dates are checked strictly.</li>
+          <li>Next: archive PDFs in Google Drive, extract line items, and add login, rate limits, and automated tests.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Code button -->
+    <section class="project-section project-cta-section">
+      <div class="wrap">
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/invoice-to-sheet-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+          <a class="btn btn-ghost" href="index.html">Back to Recent Projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>Jay Magayanes</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a href="automation.html">More projects</a>
+        <a href="mailto:magayanesjesh@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>
+  <script src="site.js"></script>
+</body>
+</html>

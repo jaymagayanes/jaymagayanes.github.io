@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead and Ticket Workflow | Jay Magayanes</title>
+  <meta name="description" content="Sorts leads and support tickets, and waits for a person before any risky action.">
+  <link rel="canonical" href="https://jaymagayanes.github.io/project-leadticket.html">
+  <meta property="og:title" content="Lead and Ticket Workflow | Jay Magayanes">
+  <meta property="og:description" content="Sorts leads and support tickets, and waits for a person before any risky action.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaymagayanes.github.io/project-leadticket.html">
+  <meta property="og:image" content="https://jaymagayanes.github.io/images/projects/leadticket/08.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lead and Ticket Workflow | Jay Magayanes">
+  <meta name="twitter:description" content="Sorts leads and support tickets, and waits for a person before any risky action.">
+  <meta name="twitter:image" content="https://jaymagayanes.github.io/images/projects/leadticket/08.png">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 52 V34 L15 14 Q16 11 19 13 L28 24 H36 L45 13 Q48 11 49 14 L52 34 V52 Z' fill='%23e9b44c'/%3E%3Ccircle cx='24' cy='37' r='4.2' fill='%230f1722'/%3E%3Ccircle cx='40' cy='37' r='4.2' fill='%230f1722'/%3E%3Cpath d='M29.5 42.5 H34.5 L32 45.5 Z' fill='%230f1722'/%3E%3Crect x='7' y='50' width='50' height='4' rx='2' fill='%23e9b44c'/%3E%3Crect x='15' y='46' width='11' height='8' rx='4' fill='%23e9b44c' stroke='%230f1722' stroke-width='2.5'/%3E%3Crect x='38' y='46' width='11' height='8' rx='4' fill='%23e9b44c' stroke='%230f1722' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" data-mermaid-cdn="true" defer onerror="this.dataset.failed='true'"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Jay Magayanes Home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 52 V34 L15 14 Q16 11 19 13 L28 24 H36 L45 13 Q48 11 49 14 L52 34 V52 Z" fill="currentColor"/><circle class="cat-cutout" cx="24" cy="37" r="4.2"/><circle class="cat-cutout" cx="40" cy="37" r="4.2"/><path class="cat-cutout" d="M29.5 42.5 H34.5 L32 45.5 Z"/><rect x="7" y="50" width="50" height="4" rx="2" fill="currentColor"/><rect x="15" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/><rect x="38" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/></svg></span>
+        <span>Jay Magayanes</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a class="nav-cta" href="index.html#contact">Let's connect</a>
+        <div class="resume-menu" data-resume-menu>
+          <button class="nav-resume-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="resume-menu-nav">
+            <span>Résumé</span>
+            <svg class="resume-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="resume-dropdown" id="resume-menu-nav" role="menu" hidden>
+            <a href="resume-data.pdf" role="menuitem" download>Data and automation</a>
+            <a href="resume-support.pdf" role="menuitem" download>Customer support</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Title and one line on the problem -->
+    <section class="project-header">
+      <div class="wrap">
+        <a class="project-back" href="index.html">&larr; Recent Projects</a>
+        <h1 class="project-title">Lead and Ticket Workflow</h1>
+        <p class="project-problem">Sorts leads and support tickets, and waits for a person before any risky action.</p>
+      </div>
+    </section>
+
+    <!-- 2. Screenshots -->
+    <section class="project-section" id="screenshots" aria-labelledby="screenshots-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="screenshots-heading">Screenshots</h2>
+          <p>Click any screenshot to enlarge it. Use Next, Previous, or arrow keys to move through them.</p>
+        </div>
+
+        <div class="project-shots" data-gallery="leadticket">
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/01.png" data-lightbox-alt="01 Request accepted" aria-label="Enlarge 01 Request accepted">
+              <img src="images/projects/leadticket/01.png" alt="01 Request accepted response from the workflow webhook" data-fallback-title="01 Request accepted">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>01 Request accepted</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/02.png" data-lightbox-alt="02 Duplicate blocked" aria-label="Enlarge 02 Duplicate blocked">
+              <img src="images/projects/leadticket/02.png" alt="02 Duplicate blocked response returning 409" data-fallback-title="02 Duplicate blocked" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>02 Duplicate blocked</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/03.png" data-lightbox-alt="03 Bad input rejected" aria-label="Enlarge 03 Bad input rejected">
+              <img src="images/projects/leadticket/03.png" alt="03 Bad input rejected response returning 400" data-fallback-title="03 Bad input rejected" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>03 Bad input rejected</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/04.png" data-lightbox-alt="04 Saved in Supabase" aria-label="Enlarge 04 Saved in Supabase">
+              <img src="images/projects/leadticket/04.png" alt="04 Saved in Supabase inbox_items table" data-fallback-title="04 Saved in Supabase" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>04 Saved in Supabase</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/05.png" data-lightbox-alt="05 Approval email" aria-label="Enlarge 05 Approval email">
+              <img src="images/projects/leadticket/05.png" alt="05 Approval email waiting for a person to approve or reject" data-fallback-title="05 Approval email" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>05 Approval email</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/06.png" data-lightbox-alt="06 Decision saved" aria-label="Enlarge 06 Decision saved">
+              <img src="images/projects/leadticket/06.png" alt="06 Decision saved back to Supabase" data-fallback-title="06 Decision saved" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>06 Decision saved</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/07.png" data-lightbox-alt="07 Audit log" aria-label="Enlarge 07 Audit log">
+              <img src="images/projects/leadticket/07.png" alt="07 Audit log showing each change recorded in audit_logs" data-fallback-title="07 Audit log" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>07 Audit log</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/08.png" data-lightbox-alt="08 Full workflow" aria-label="Enlarge 08 Full workflow">
+              <img src="images/projects/leadticket/08.png" alt="08 Full workflow in n8n for Lead and Ticket Workflow" data-fallback-title="08 Full workflow" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>08 Full workflow</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/09.png" data-lightbox-alt="09 Error workflow" aria-label="Enlarge 09 Error workflow">
+              <img src="images/projects/leadticket/09.png" alt="09 Separate error workflow reporting failures" data-fallback-title="09 Error workflow" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>09 Error workflow</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="project-shot-figure">
+            <button type="button" class="project-shot-btn" data-lightbox-src="images/projects/leadticket/10.png" data-lightbox-alt="10 Timeout sweep" aria-label="Enlarge 10 Timeout sweep">
+              <img src="images/projects/leadticket/10.png" alt="10 Daily timeout sweep marking unanswered approvals as timed out" data-fallback-title="10 Timeout sweep" loading="lazy">
+            </button>
+            <figcaption class="project-shot-caption">
+              <span>10 Timeout sweep</span>
+              <span class="project-shot-hint">Click to enlarge</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Flow diagrams -->
+    <section class="project-section project-section-alt" id="flow-diagrams" aria-labelledby="diagrams-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="diagrams-heading">Flow diagrams</h2>
+          <p>Scroll sideways inside the box on smaller screens.</p>
+        </div>
+
+        <div class="diagram-stack">
+          <article class="diagram-card">
+            <h3>High-Level Flow</h3>
+            <div class="diagram-scroll">
+              <pre class="mermaid-source">flowchart LR
+  A[Form data] --&gt; B[Check input] --&gt; C[Rules] --&gt; D[(Save)]
+  D --&gt;|Unclear| E[AI sorts it] --&gt; F{Risky?}
+  D --&gt;|Clear| F
+  F --&gt;|No| G[Done]
+  F --&gt;|Yes| H[Email approval] --&gt; I[Simulated action or stop]</pre>
+            </div>
+          </article>
+
+          <article class="diagram-card">
+            <h3>Low-Level Details</h3>
+            <div class="diagram-scroll">
+              <pre class="mermaid-source">flowchart TD
+  W[Webhook, header auth] --&gt; V[Validate Input]
+  V --&gt;|invalid| R400[400]
+  V --&gt; AR[Apply Rules + dedupe_key]
+  AR --&gt; S[(inbox_items insert)]
+  S --&gt;|duplicate| R409[409] --&gt; L1[(audit_logs)]
+  S --&gt;|other error| R500[500] --&gt; EW[Error workflow]
+  S --&gt;|ok| L2[(audit_logs)]
+  S --&gt;|ok| U{Unclear?}
+  U --&gt;|yes| GM[Gemini API] --&gt; P[Parse or fallback] --&gt; S2[(inbox_items update)]
+  S2 --&gt;|error| R500
+  S2 --&gt; L3[(audit_logs)]
+  S2 --&gt; Q{Needs approval?}
+  U --&gt;|no| Q
+  Q --&gt;|no| R200[200]
+  Q --&gt;|yes| R202[202] --&gt; L4[(audit_logs)] --&gt; GA[Gmail send and wait]
+  GA --&gt;|approve, reject, error| S3[(inbox_items update)] --&gt; L5[(audit_logs)]
+  S3 --&gt;|error| EW
+  T[Daily sweep] --&gt;|pending over 25h| TO[(Timed out + audit_logs)]
+  EW --&gt; L6[(audit_logs)] --&gt; M[Alert email]</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tools table -->
+    <section class="project-section" id="tools" aria-labelledby="tools-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="tools-heading">Tools</h2>
+        </div>
+
+        <div class="table-scroll">
+          <table class="tools-table">
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">What it does here</th>
+                <th scope="col">Why it was picked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>n8n Cloud</td>
+                <td>Webhook, rules, approval, errors</td>
+                <td>Visual, built-in retries</td>
+              </tr>
+              <tr>
+                <td>Supabase</td>
+                <td>Stores items and audit logs</td>
+                <td>Free Postgres with Row Level Security</td>
+              </tr>
+              <tr>
+                <td>Gemini API (<code>gemini-3.5-flash-lite</code>)</td>
+                <td>Sorts unclear messages</td>
+                <td>Returns structured JSON</td>
+              </tr>
+              <tr>
+                <td>Gmail</td>
+                <td>Approval and alert emails</td>
+                <td>Has send and wait for response</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Limits and next steps -->
+    <section class="project-section project-section-alt" id="limits" aria-labelledby="limits-heading">
+      <div class="wrap">
+        <div class="project-section-head">
+          <h2 id="limits-heading">Limits and next steps</h2>
+        </div>
+
+        <ul class="limits-list">
+          <li>Risky actions are simulated. Nothing real runs.</li>
+          <li>Keyword rules can miss wording. A message that matches Lead or Ticket skips the AI. Next: add more test messages.</li>
+          <li>The same email and message is blocked forever. Next: add a time window.</li>
+          <li>A retried insert that already saved can return 409.</li>
+          <li>The sweep runs once a day, so a timeout can show up to a day late.</li>
+          <li>No rate limit on the webhook.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Code button -->
+    <section class="project-section project-cta-section">
+      <div class="wrap">
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://github.com/jaymagayanes/lead-ticket-demo" target="_blank" rel="noopener noreferrer">Code</a>
+          <a class="btn btn-ghost" href="index.html">Back to Recent Projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>Jay Magayanes</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a href="automation.html">More projects</a>
+        <a href="mailto:magayanesjesh@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">Top &uarr;</button>
+  <script src="site.js"></script>
+</body>
+</html>

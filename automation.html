@@ -34,10 +34,19 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="support.html">Support</a>
-        <a href="automation.html" aria-current="page">Data &amp; tools</a>
-        <a href="#contact">Say hello</a>
-        <a class="nav-cta" href="resume-data.pdf" download>Résumé</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a class="nav-cta" href="index.html#contact">Let's connect</a>
+        <div class="resume-menu" data-resume-menu>
+          <button class="nav-resume-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="resume-menu-nav">
+            <span>Résumé</span>
+            <svg class="resume-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="resume-dropdown" id="resume-menu-nav" role="menu" hidden>
+            <a href="resume-data.pdf" role="menuitem" download>Data and automation</a>
+            <a href="resume-support.pdf" role="menuitem" download>Customer support</a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -65,7 +74,7 @@
         <aside class="identity-card" aria-label="Profile summary">
           <div class="identity-monogram" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 52 V34 L15 14 Q16 11 19 13 L28 24 H36 L45 13 Q48 11 49 14 L52 34 V52 Z" fill="currentColor"/><circle class="cat-cutout" cx="24" cy="37" r="4.2"/><circle class="cat-cutout" cx="40" cy="37" r="4.2"/><path class="cat-cutout" d="M29.5 42.5 H34.5 L32 45.5 Z"/><rect x="7" y="50" width="50" height="4" rx="2" fill="currentColor"/><rect x="15" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/><rect x="38" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/></svg></div>
           <button type="button" class="portrait-trigger" data-lightbox-src="images/jay.jpg" data-lightbox-alt="Jay Magayanes" aria-label="Enlarge photo of Jay Magayanes">
-            <img class="portrait-photo" src="images/jay.jpg" alt="Portrait of Jay Magayanes" onerror="this.closest('.portrait-trigger').remove()">
+            <img class="portrait-photo" src="images/jay.jpg" alt="Portrait of Jay Magayanes">
           </button>
           <div class="identity-facts">
             <strong>Jay Magayanes</strong>
@@ -143,7 +152,7 @@
           <!-- Invoice PDF to Google Sheets -->
           <article class="card" data-category="n8n">
             <button type="button" class="shot-trigger" data-lightbox-src="images/invoice-workflow.png" data-lightbox-alt="Invoice PDF to Google Sheets n8n workflow diagram">
-              <img src="images/invoice-workflow.png" alt="Invoice PDF to Google Sheets n8n workflow diagram showing PDF upload, validation, Gemini reading, duplicate check, Google Sheets row, and Gmail review alert" loading="lazy" onerror="this.closest('.shot-trigger').remove()">
+              <img src="images/invoice-workflow.png" alt="Invoice PDF to Google Sheets n8n workflow diagram showing PDF upload, validation, Gemini reading, duplicate check, Google Sheets row, and Gmail review alert" data-fallback-title="Invoice PDF to Google Sheets" loading="lazy">
               <span class="shot-caption"><span>Invoice PDF to Google Sheets workflow</span><span class="shot-zoom-badge">Expand</span></span>
             </button>
             <div class="tag-list">
@@ -155,6 +164,7 @@
             <h3>Invoice PDF to Google Sheets</h3>
             <p>Reads PDF invoices into a sheet. Flags math errors and blocks duplicates.</p>
             <div class="card-footer">
+              <a href="project-invoice.html">View project</a>
               <a href="https://github.com/jaymagayanes/invoice-to-sheet-n8n" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
           </article>
@@ -162,7 +172,7 @@
           <!-- Customer Inquiry Handler -->
           <article class="card" data-category="n8n support-ops">
             <button type="button" class="shot-trigger" data-lightbox-src="images/inquiry-workflow.png" data-lightbox-alt="Customer Inquiry Handler n8n workflow diagram">
-              <img src="images/inquiry-workflow.png" alt="Customer Inquiry Handler n8n workflow diagram showing contact form webhook, validation and 24-hour duplicate check, Gemini sorting, Google Sheets row, and Gmail alert" loading="lazy" onerror="this.closest('.shot-trigger').remove()">
+              <img src="images/inquiry-workflow.png" alt="Customer Inquiry Handler n8n workflow diagram showing contact form webhook, validation and 24-hour duplicate check, Gemini sorting, Google Sheets row, and Gmail alert" data-fallback-title="Customer Inquiry Handler" loading="lazy">
               <span class="shot-caption"><span>Customer Inquiry Handler workflow</span><span class="shot-zoom-badge">Expand</span></span>
             </button>
             <div class="tag-list">
@@ -174,6 +184,7 @@
             <h3>Customer Inquiry Handler</h3>
             <p>Sorts sales, support and billing messages, logs them and sends an email alert.</p>
             <div class="card-footer">
+              <a href="project-inquiry.html">View project</a>
               <a href="https://github.com/jaymagayanes/inquiry-handler-n8n" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
           </article>
@@ -181,7 +192,7 @@
           <!-- Lead and Ticket Workflow -->
           <article class="card" data-category="n8n support-ops">
             <button type="button" class="shot-trigger" data-lightbox-src="images/lead-ticket-workflow.png" data-lightbox-alt="Lead and ticket workflow in n8n">
-              <img src="images/lead-ticket-workflow.png" alt="Lead and ticket workflow in n8n" loading="lazy">
+              <img src="images/lead-ticket-workflow.png" alt="Lead and ticket workflow in n8n" data-fallback-title="Lead and Ticket Workflow" loading="lazy">
               <span class="shot-caption"><span>n8n workflow</span><span class="shot-zoom-badge">Expand</span></span>
             </button>
             <div class="tag-list">
@@ -193,6 +204,7 @@
             <h3>Lead and Ticket Workflow</h3>
             <p>Sorts leads and tickets. A person approves risky requests. Actions are simulated.</p>
             <div class="card-footer">
+              <a href="project-leadticket.html">View project</a>
               <a href="https://github.com/jaymagayanes/lead-ticket-demo" target="_blank" rel="noopener noreferrer">Code</a>
             </div>
           </article>
@@ -200,7 +212,7 @@
           <!-- Zendesk Report Automation -->
           <article class="card" data-category="case-study support-ops">
             <button type="button" class="shot-trigger" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Zendesk Report Automation HTML summary output">
-              <img src="images/zendesk-report.png" alt="Zendesk Report Automation summary screenshot" loading="lazy">
+              <img src="images/zendesk-report.png" alt="Zendesk Report Automation summary screenshot" data-fallback-title="Zendesk HTML summary" loading="lazy">
               <span class="shot-caption"><span>Zendesk HTML summary</span><span class="shot-zoom-badge">Expand</span></span>
             </button>
             <div class="tag-list">
@@ -222,19 +234,19 @@
           <article class="card" id="visual-gallery" data-category="case-study analytics">
             <div class="grid-2" style="gap: 0.65rem;" data-gallery="nyc-311">
               <button type="button" class="shot-trigger" data-lightbox-src="images/01_top_complaints.png" data-lightbox-alt="NYC 311 top complaint categories">
-                <img src="images/01_top_complaints.png" alt="NYC 311 top complaints chart" loading="lazy">
+                <img src="images/01_top_complaints.png" alt="NYC 311 top complaints chart" data-fallback-title="Top complaints chart" loading="lazy">
                 <span class="shot-caption"><span>Top complaints breakdown</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
               <button type="button" class="shot-trigger" data-lightbox-src="images/excel_dashboard.png" data-lightbox-alt="NYC 311 Excel operations dashboard">
-                <img src="images/excel_dashboard.png" alt="NYC 311 Excel dashboard screenshot" loading="lazy">
+                <img src="images/excel_dashboard.png" alt="NYC 311 Excel dashboard screenshot" data-fallback-title="Excel dashboard" loading="lazy">
                 <span class="shot-caption"><span>Excel operations dashboard</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
               <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_overview.png" data-lightbox-alt="NYC 311 Power BI overview report">
-                <img src="images/powerbi_overview.png" alt="NYC 311 Power BI overview dashboard screenshot" loading="lazy">
+                <img src="images/powerbi_overview.png" alt="NYC 311 Power BI overview dashboard screenshot" data-fallback-title="Power BI overview" loading="lazy">
                 <span class="shot-caption"><span>Power BI overview report</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
               <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_agency.png" data-lightbox-alt="NYC 311 Power BI agency performance view">
-                <img src="images/powerbi_agency.png" alt="NYC 311 Power BI agency dashboard screenshot" loading="lazy">
+                <img src="images/powerbi_agency.png" alt="NYC 311 Power BI agency dashboard screenshot" data-fallback-title="Power BI agency view" loading="lazy">
                 <span class="shot-caption"><span>Power BI agency view</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
             </div>
@@ -257,15 +269,15 @@
           <article class="card" data-category="analytics">
             <div class="grid-3" style="gap: 0.55rem;" data-gallery="harborlight">
               <button type="button" class="shot-trigger" data-lightbox-src="images/harborlight-overview.png" data-lightbox-alt="Harborlight Data Architecture system overview">
-                <img src="images/harborlight-overview.png" alt="Harborlight architecture overview screenshot" loading="lazy">
+                <img src="images/harborlight-overview.png" alt="Harborlight architecture overview screenshot" data-fallback-title="Architecture overview" loading="lazy">
                 <span class="shot-caption"><span>Architecture overview</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
               <button type="button" class="shot-trigger" data-lightbox-src="images/harborlight-data-model.png" data-lightbox-alt="Harborlight PostgreSQL relational data model">
-                <img src="images/harborlight-data-model.png" alt="Harborlight data model screenshot" loading="lazy">
+                <img src="images/harborlight-data-model.png" alt="Harborlight data model screenshot" data-fallback-title="SQL data model" loading="lazy">
                 <span class="shot-caption"><span>SQL data model</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
               <button type="button" class="shot-trigger" data-lightbox-src="images/Ingestion_Harborlight.png" data-lightbox-alt="Harborlight ETL ingestion workflow">
-                <img src="images/Ingestion_Harborlight.png" alt="Harborlight ingestion pipeline screenshot" loading="lazy">
+                <img src="images/Ingestion_Harborlight.png" alt="Harborlight ingestion pipeline screenshot" data-fallback-title="ETL workflow" loading="lazy">
                 <span class="shot-caption"><span>ETL ingestion workflow</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
             </div>
@@ -285,11 +297,11 @@
           <article class="card" data-category="analytics">
             <div class="grid-2" style="gap: 0.65rem;" data-gallery="jargon">
               <button type="button" class="shot-trigger" data-lightbox-src="images/jargon-search.png" data-lightbox-alt="Jargon Buster search lookup view">
-                <img src="images/jargon-search.png" alt="Jargon Buster search interface screenshot" loading="lazy">
+                <img src="images/jargon-search.png" alt="Jargon Buster search interface screenshot" data-fallback-title="Search interface" loading="lazy">
                 <span class="shot-caption"><span>Term search interface</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
               <button type="button" class="shot-trigger" data-lightbox-src="images/jargon-graph.png" data-lightbox-alt="Jargon Buster term relationship graph">
-                <img src="images/jargon-graph.png" alt="Jargon Buster graph screenshot" loading="lazy">
+                <img src="images/jargon-graph.png" alt="Jargon Buster graph screenshot" data-fallback-title="Relationship graph" loading="lazy">
                 <span class="shot-caption"><span>Term relationship graph</span><span class="shot-zoom-badge">Expand</span></span>
               </button>
             </div>
@@ -333,7 +345,10 @@
           </article>
 
           <article class="card" data-category="personal">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/mori-launch-desktop.jpg" data-lightbox-alt="Mori Leaf Matcha launch email"><img src="emails/mori-leaf/hero-launch.jpg" alt="Mori Leaf Matcha email concept" loading="lazy"><span class="shot-caption"><span>Launch email</span><span class="shot-zoom-badge">Expand</span></span></button>
+            <button type="button" class="shot-trigger" data-lightbox-src="images/mori-launch-desktop.jpg" data-lightbox-alt="Mori Leaf Matcha launch email">
+              <img src="emails/mori-leaf/hero-launch.jpg" alt="Mori Leaf Matcha email concept" data-fallback-title="Launch email" loading="lazy">
+              <span class="shot-caption"><span>Launch email</span><span class="shot-zoom-badge">Expand</span></span>
+            </button>
             <div class="tag-list"><span class="tag">Personal Project</span><span class="tag">HTML Email</span></div>
             <h3>Mori Leaf Matcha: Email Design Concept</h3>
             <p>Launch, welcome and abandoned cart emails for a made-up brand, built with AI tools.</p>
@@ -343,128 +358,81 @@
       </div>
     </section>
 
-    <!-- Building next -->
-    <section class="section section-alt" id="building-next">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Planned</span>
-          <h2>Building next</h2>
-          <p>Small tools to save people time. Not built yet.</p>
-        </div>
-
-        <div class="planned-grid">
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Recall checker</h3>
-            <p class="planned-line"><strong>Problem:</strong> Checking products for recalls by hand takes time.</p>
-            <p class="planned-line"><strong>Plan:</strong> Check a product list against US recall data.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Booking reminders</h3>
-            <p class="planned-line"><strong>Problem:</strong> People forget booked times without a reminder.</p>
-            <p class="planned-line"><strong>Plan:</strong> Send simple reminders for fewer missed appointments.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Low stock alert</h3>
-            <p class="planned-line"><strong>Problem:</strong> It is easy to miss items running low.</p>
-            <p class="planned-line"><strong>Plan:</strong> Send an alert so you know before items run out.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Weekly report</h3>
-            <p class="planned-line"><strong>Problem:</strong> Pulling the same numbers each week takes effort.</p>
-            <p class="planned-line"><strong>Plan:</strong> Send weekly numbers without copy and paste.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Certifications -->
-    <section class="section" id="certifications">
+    <section class="section section-alt" id="certifications">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Certificates</span>
-          <h2>Things I studied</h2>
+          <h2>Certifications</h2>
         </div>
 
         <div class="certs-grid">
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/data-engineer.png" alt="Data Engineer Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/data-engineer.png" alt="Data Engineer Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">Data Engineer Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/DEA0015802381081" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/data-scientist.png" alt="Data Scientist Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/data-scientist.png" alt="Data Scientist Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">Data Scientist Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/DSA0010802545268" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/ai-engineer.jpg" alt="AI Engineer for Data Scientists Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/ai-engineer.jpg" alt="AI Engineer for Data Scientists Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">AI Engineer for Data Scientists Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/AEDS0010161276053" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/python-developer.svg" alt="Python Developer Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/python-developer.svg" alt="Python Developer Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">Python Developer Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/PDEVA0012581531632" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/ai-fundamentals.jpg" alt="AI Fundamentals certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/ai-fundamentals.jpg" alt="AI Fundamentals certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">AI Fundamentals</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
+            </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/skill-verification/AIF0021804933226" target="_blank" rel="noopener noreferrer">View certificate</a>
             </div>
           </article>
         </div>
@@ -479,6 +447,9 @@
             <p class="cert-issuer">EF SET</p>
             <p class="cert-english-meta">Issued Jan 2025</p>
           </div>
+          <div class="cert-english-action">
+            <a href="https://cert.efset.org/en/YBGi1c" target="_blank" rel="noopener noreferrer">View certificate</a>
+          </div>
         </article>
 
         <p class="certs-note">These certificates list my legal name, Jesh Magayanes.</p>
@@ -486,7 +457,7 @@
     </section>
 
     <!-- Relevant Experience -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="wrap wrap-narrow">
         <div class="section-head">
           <span class="eyebrow">Work history</span>
@@ -555,11 +526,11 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Contact</span>
-          <h2>Say hello</h2>
+          <h2>Let's connect</h2>
           <p>Have a role or a question? Send me a message. I'm happy to talk.</p>
         </div>
         <div class="btn-group">
@@ -570,6 +541,67 @@
         </div>
       </div>
     </section>
+
+    <!-- Building next -->
+    <section class="section" id="building-next">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Planned</span>
+          <h2>Building next</h2>
+          <p>Small tools to save people time. Not built yet.</p>
+        </div>
+
+        <div class="planned-grid">
+          <article class="planned-card">
+            <div class="planned-head">
+              <span class="planned-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </span>
+              <span class="tag">Planned</span>
+            </div>
+            <h3>Recall checker</h3>
+            <p class="planned-line"><strong>Problem:</strong> Checking products for recalls by hand takes time.</p>
+            <p class="planned-line"><strong>Plan:</strong> Check a product list against US recall data.</p>
+          </article>
+
+          <article class="planned-card">
+            <div class="planned-head">
+              <span class="planned-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+              </span>
+              <span class="tag">Planned</span>
+            </div>
+            <h3>Booking reminders</h3>
+            <p class="planned-line"><strong>Problem:</strong> People forget booked times without a reminder.</p>
+            <p class="planned-line"><strong>Plan:</strong> Send simple reminders for fewer missed appointments.</p>
+          </article>
+
+          <article class="planned-card">
+            <div class="planned-head">
+              <span class="planned-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </span>
+              <span class="tag">Planned</span>
+            </div>
+            <h3>Low stock alert</h3>
+            <p class="planned-line"><strong>Problem:</strong> It is easy to miss items running low.</p>
+            <p class="planned-line"><strong>Plan:</strong> Send an alert so you know before items run out.</p>
+          </article>
+
+          <article class="planned-card">
+            <div class="planned-head">
+              <span class="planned-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <span class="tag">Planned</span>
+            </div>
+            <h3>Weekly report</h3>
+            <p class="planned-line"><strong>Problem:</strong> Pulling the same numbers each week takes effort.</p>
+            <p class="planned-line"><strong>Plan:</strong> Send weekly numbers without copy and paste.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -577,7 +609,8 @@
       <span>Jay Magayanes</span>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="support.html">Support</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
         <a href="mailto:magayanesjesh@gmail.com">Email</a>
       </div>
     </div>

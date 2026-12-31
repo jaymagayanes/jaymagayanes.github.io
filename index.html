@@ -134,294 +134,141 @@
 
       <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="support.html">Support</a>
-        <a href="automation.html">Data &amp; tools</a>
-        <a href="#contact">Say hello</a>
-        <a class="nav-cta" href="resume-support.pdf" download>Résumé</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a class="nav-cta" href="index.html#contact">Let's connect</a>
+        <div class="resume-menu" data-resume-menu>
+          <button class="nav-resume-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="resume-menu-nav">
+            <span>Résumé</span>
+            <svg class="resume-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="resume-dropdown" id="resume-menu-nav" role="menu" hidden>
+            <a href="resume-data.pdf" role="menuitem" download>Data and automation</a>
+            <a href="resume-support.pdf" role="menuitem" download>Customer support</a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero-band">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            Remote, US, UK and APAC hours
-          </span>
-          <h1 class="hero-title">Hi, I'm Jay. I'm happy to help.</h1>
-          <p class="lead">
-            I've worked in support and quality since 2018. These days, I work with data.<br>
-            I listen first, then try to make things a bit easier.
-          </p>
-          <div class="btn-group" style="margin-top: 1.5rem;">
-            <a class="btn btn-primary" href="support.html">Support work</a>
-            <a class="btn" href="automation.html">Data work</a>
-            <a class="btn btn-ghost" href="resume-support.pdf" download>Résumé</a>
-          </div>
-          <div class="hero-meta">
-            <span><a href="#certifications">Things I studied</a></span>
-            <span><a href="https://www.linkedin.com/in/jaymagayanes/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
-            <span><a href="https://github.com/jaymagayanes" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-            <span><a href="mailto:magayanesjesh@gmail.com">Email</a></span>
-          </div>
-        </div>
-
-        <aside class="identity-card" aria-label="Profile summary">
-          <div class="identity-monogram" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 52 V34 L15 14 Q16 11 19 13 L28 24 H36 L45 13 Q48 11 49 14 L52 34 V52 Z" fill="currentColor"/><circle class="cat-cutout" cx="24" cy="37" r="4.2"/><circle class="cat-cutout" cx="40" cy="37" r="4.2"/><path class="cat-cutout" d="M29.5 42.5 H34.5 L32 45.5 Z"/><rect x="7" y="50" width="50" height="4" rx="2" fill="currentColor"/><rect x="15" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/><rect x="38" y="46" width="11" height="8" rx="4" fill="currentColor" stroke="var(--mark-bg)" stroke-width="2.5"/></svg></div>
-          <button type="button" class="portrait-trigger" data-lightbox-src="images/jay.jpg" data-lightbox-alt="Jay Magayanes" aria-label="Enlarge photo of Jay Magayanes">
-            <img class="portrait-photo" src="images/jay.jpg" alt="Portrait of Jay Magayanes" onerror="this.closest('.portrait-trigger').remove()">
-          </button>
-          <div class="identity-facts">
-            <strong>Jay Magayanes</strong>
-            <span>Support &amp; Data</span>
-            <span>Philippines</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Open To Strip -->
-    <section class="open-to-strip" aria-label="Roles I'm looking for">
-      <div class="wrap open-to-inner">
-        <span class="open-to-label">Roles I'm looking for</span>
-        <ul class="open-to-list">
-          <li>Customer Support</li>
-          <li>Technical Support</li>
-          <li>Support Operations</li>
-          <li>Quality Assurance (QA)</li>
-          <li>Implementation &amp; Onboarding</li>
-          <li>Data &amp; Automation</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Pathways -->
-    <section class="section">
+    <!-- Recent Projects -->
+    <section class="showcase-section" id="projects" aria-labelledby="recent-projects-heading">
       <div class="wrap">
-        <div class="pathways-grid" style="margin-top: 0;">
-          <article class="pathway-card pathway-support pathway-primary">
-            <span class="eyebrow">Support &amp; QA</span>
-            <h3>Building trust, one reply at a time.</h3>
-            <p>I listen, explain things clearly, and follow through. Phone, chat and email support since 2018.</p>
-            <ul class="pathway-list">
-              <li>Online shops, payments, domains, APIs and webhooks</li>
-              <li>Checking moderation work and updating team guides</li>
-              <li>Tools: Zendesk, Salesforce, Intercom, 8x8 and Slack</li>
-            </ul>
-            <div class="btn-group">
-              <a class="btn btn-primary" href="support.html">Support work</a>
-              <a class="btn" href="resume-support.pdf" download>Support résumé</a>
-            </div>
-          </article>
-
-          <article class="pathway-card pathway-tech">
-            <span class="eyebrow">Data &amp; small tools</span>
-            <h3>Making work simpler</h3>
-            <p>Small scripts, search pages and charts I made to cut down repeat spreadsheet work.</p>
-            <ul class="pathway-list">
-              <li>Zendesk report script in Python</li>
-              <li>NYC 311 data project in SQL, Excel and Power BI</li>
-              <li>Harborlight data model and Jargon Buster lookup tool</li>
-              <li>n8n workflows for invoices, inquiries, and lead and ticket sorting</li>
-            </ul>
-            <div class="btn-group">
-              <a class="btn btn-primary" href="automation.html">Data work</a>
-              <a class="btn" href="resume-data.pdf" download>Data résumé</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Featured Projects -->
-    <section class="section section-alt">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Projects</span>
-          <h2>Some things I've built</h2>
-          <p>I wanted to help my team, so I made a few tools and automations here and there.</p>
+        <div class="showcase-head">
+          <h1 class="showcase-title-main" id="recent-projects-heading">Recent Projects</h1>
+          <p class="showcase-subtext">Business automation and apps</p>
         </div>
 
-        <div class="grid-2">
-          <article class="card">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/invoice-workflow.png" data-lightbox-alt="Invoice to Sheet n8n workflow diagram">
-              <img src="images/invoice-workflow.png" alt="Invoice to Sheet n8n workflow diagram showing PDF upload, validation, Gemini reading, duplicate check, Google Sheets row, and Gmail review alert" loading="lazy" onerror="this.closest('.shot-trigger').remove()">
-              <span class="shot-caption"><span>Invoice to Sheet workflow</span><span class="shot-zoom-badge">Expand</span></span>
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="showcase-media"
+              data-lightbox-src="images/projects/invoice/01.png"
+              data-lightbox-alt="Invoice to Sheet workflow screenshot"
+              aria-label="Expand Invoice to Sheet image"
+            >
+              <img
+                src="images/projects/invoice/01.png"
+                alt="Invoice to Sheet workflow showing PDF reading, total checks, repeat checks, Google Sheets logging, and Gmail alerts"
+                data-fallback-title="Invoice to Sheet"
+              >
             </button>
-            <div class="tag-list">
-              <span class="tag">n8n</span>
-              <span class="tag">Gemini</span>
-              <span class="tag">Google Sheets</span>
-              <span class="tag">Gmail</span>
-            </div>
-            <h3>Invoice to Sheet</h3>
-            <p>PDF invoices become checked rows in Google Sheets.</p>
-            <p>Demo with fake invoices.</p>
-            <div class="card-footer">
-              <a href="https://github.com/jaymagayanes/invoice-to-sheet-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+            <div class="showcase-body">
+              <h2 class="showcase-card-title">Invoice to Sheet</h2>
+              <p class="showcase-summary">
+                Typing invoices into a sheet by hand is slow. Math mistakes are easy to miss. This workflow reads each PDF and adds a row to Google Sheets. It checks totals and catches repeat invoices. You get an email when something needs a look.
+              </p>
+              <div class="showcase-tools" aria-label="Tools used">
+                <span>n8n</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Gemini API</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Google Sheets</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Gmail</span>
+              </div>
+              <div class="showcase-actions">
+                <a class="action-primary" href="project-invoice.html">View project</a>
+                <a class="action-secondary" href="https://github.com/jaymagayanes/invoice-to-sheet-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
             </div>
           </article>
 
-          <article class="card">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/inquiry-workflow.png" data-lightbox-alt="Customer Inquiry Handler n8n workflow diagram">
-              <img src="images/inquiry-workflow.png" alt="Customer Inquiry Handler n8n workflow diagram showing contact form webhook, input and duplicate check, Gemini sorting, Google Sheets row, and Gmail alert" loading="lazy" onerror="this.closest('.shot-trigger').remove()">
-              <span class="shot-caption"><span>Customer Inquiry Handler workflow</span><span class="shot-zoom-badge">Expand</span></span>
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="showcase-media"
+              data-lightbox-src="images/projects/inquiry/06.png"
+              data-lightbox-alt="Customer Inquiry Handler workflow screenshot"
+              aria-label="Expand Customer Inquiry Handler image"
+            >
+              <img
+                src="images/projects/inquiry/06.png"
+                alt="Customer Inquiry Handler workflow showing message checks, 24-hour repeat blocking, AI sorting, sheet logging, and team email"
+                data-fallback-title="Customer Inquiry Handler"
+              >
             </button>
-            <div class="tag-list">
-              <span class="tag">n8n</span>
-              <span class="tag">Gemini</span>
-              <span class="tag">Google Sheets</span>
-              <span class="tag">Gmail</span>
-            </div>
-            <h3>Customer Inquiry Handler</h3>
-            <p>Form messages get sorted, logged and sent to the team.</p>
-            <p>Demo with sample data.</p>
-            <div class="card-footer">
-              <a href="https://github.com/jaymagayanes/inquiry-handler-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+            <div class="showcase-body">
+              <h2 class="showcase-card-title">Customer Inquiry Handler</h2>
+              <p class="showcase-summary">
+                Sales, support and billing messages often arrive in one place. Sorting them by hand takes time. This workflow checks each message and blocks repeats within 24 hours. AI adds a category, urgency and short summary. The team gets it in a sheet and by email.
+              </p>
+              <div class="showcase-tools" aria-label="Tools used">
+                <span>n8n</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Gemini API</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Google Sheets</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Gmail</span>
+              </div>
+              <div class="showcase-actions">
+                <a class="action-primary" href="project-inquiry.html">View project</a>
+                <a class="action-secondary" href="https://github.com/jaymagayanes/inquiry-handler-n8n" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
             </div>
           </article>
 
-          <article class="card">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/zendesk-report.png" data-lightbox-alt="Zendesk Report Automation HTML summary output">
-              <img src="images/zendesk-report.png" alt="Zendesk Report Automation HTML summary output screenshot" loading="lazy">
-              <span class="shot-caption"><span>Zendesk HTML summary</span><span class="shot-zoom-badge">Expand</span></span>
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="showcase-media"
+              data-lightbox-src="images/projects/leadticket/08.png"
+              data-lightbox-alt="Lead and Ticket Workflow screenshot"
+              aria-label="Expand Lead and Ticket Workflow image"
+            >
+              <img
+                src="images/projects/leadticket/08.png"
+                alt="Lead and Ticket Workflow showing rules sorting, AI review for unclear messages, human approval for risky requests, and change logging"
+                data-fallback-title="Lead and Ticket Workflow"
+              >
             </button>
-            <div class="tag-list">
-              <span class="tag tag-accent">Case Study</span>
-              <span class="tag">Python</span>
-              <span class="tag">Zendesk</span>
-              <span class="tag">CSV &amp; HTML</span>
-            </div>
-            <h3>Zendesk Report Automation</h3>
-            <p>A Python script that pulls Zendesk tickets into a CSV file and a simple HTML summary.</p>
-            <div class="card-footer">
-              <a href="zendesk-report-automation.html">Read more</a>
-              <a href="https://github.com/jaymagayanes/Zendesk-Report-Automation" target="_blank" rel="noopener noreferrer">Code</a>
-              <a href="https://drive.google.com/file/d/1Zh8saF6_mLPYIuh7r8SaAE1vyEYfAZKY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/powerbi_overview.png" data-lightbox-alt="NYC 311 Power BI overview report">
-              <img src="images/powerbi_overview.png" alt="NYC 311 Power BI overview report screenshot" loading="lazy">
-              <span class="shot-caption"><span>NYC 311 Power BI overview</span><span class="shot-zoom-badge">Expand</span></span>
-            </button>
-            <div class="tag-list">
-              <span class="tag tag-accent">Case Study</span>
-              <span class="tag">Python</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Power BI</span>
-            </div>
-            <h3>NYC 311 Analytics</h3>
-            <p>A look at 884,765 public service requests using SQL, Python charts, Excel and Power BI.</p>
-            <div class="card-footer">
-              <a href="nyc-311-analytics.html">Read more</a>
-              <a href="https://github.com/jaymagayanes/nyc-311-analytics" target="_blank" rel="noopener noreferrer">Code</a>
-              <a href="downloads/nyc-311-analytics.zip" download>ZIP</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/harborlight-overview.png" data-lightbox-alt="Harborlight Data Architecture overview">
-              <img src="images/harborlight-overview.png" alt="Harborlight Data Architecture overview screenshot" loading="lazy">
-              <span class="shot-caption"><span>Harborlight overview</span><span class="shot-zoom-badge">Expand</span></span>
-            </button>
-            <div class="tag-list">
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">SQL</span>
-              <span class="tag">ETL</span>
-            </div>
-            <h3>Harborlight Data Architecture</h3>
-            <p>Notes and diagrams for a PostgreSQL data model and simple loading steps.</p>
-            <div class="card-footer">
-              <a href="https://github.com/jaymagayanes/harborlight-data-architecture" target="_blank" rel="noopener noreferrer">Code &amp; notes</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <button type="button" class="shot-trigger" data-lightbox-src="images/jargon-search.png" data-lightbox-alt="Jargon Buster search view">
-              <img src="images/jargon-search.png" alt="Jargon Buster search interface screenshot" loading="lazy">
-              <span class="shot-caption"><span>Jargon Buster search view</span><span class="shot-zoom-badge">Expand</span></span>
-            </button>
-            <div class="tag-list">
-              <span class="tag">Search UI</span>
-              <span class="tag">Graph View</span>
-            </div>
-            <h3>Jargon Buster</h3>
-            <p>A search tool for work terms, with a graph showing how terms connect.</p>
-            <div class="card-footer">
-              <a href="https://jaymagayanes.github.io/jargon-buster/" target="_blank" rel="noopener noreferrer">Live demo</a>
-              <a href="https://github.com/jaymagayanes/jargon-buster" target="_blank" rel="noopener noreferrer">Code</a>
+            <div class="showcase-body">
+              <h2 class="showcase-card-title">Lead and Ticket Workflow</h2>
+              <p class="showcase-summary">
+                Leads and support tickets need different care. Some requests, like refunds, should not run on their own. Rules sort clear messages, and AI helps with unclear ones. Risky requests wait for a person to decide. Each change is logged, and the action is only simulated.
+              </p>
+              <div class="showcase-tools" aria-label="Tools used">
+                <span>n8n</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Supabase</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Gemini API</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Gmail</span>
+              </div>
+              <div class="showcase-actions">
+                <a class="action-primary" href="project-leadticket.html">View project</a>
+                <a class="action-secondary" href="https://github.com/jaymagayanes/lead-ticket-demo" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
             </div>
           </article>
         </div>
 
-        <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <a class="btn btn-primary" href="automation.html">See all projects</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Building next -->
-    <section class="section" id="building-next">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Planned</span>
-          <h2>Building next</h2>
-          <p>Small tools to save people time. Not built yet.</p>
-        </div>
-
-        <div class="planned-grid">
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Recall checker</h3>
-            <p class="planned-line"><strong>Problem:</strong> Checking products for recalls by hand takes time.</p>
-            <p class="planned-line"><strong>Plan:</strong> Check a product list against US recall data.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Booking reminders</h3>
-            <p class="planned-line"><strong>Problem:</strong> People forget booked times without a reminder.</p>
-            <p class="planned-line"><strong>Plan:</strong> Send simple reminders for fewer missed appointments.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Low stock alert</h3>
-            <p class="planned-line"><strong>Problem:</strong> It is easy to miss items running low.</p>
-            <p class="planned-line"><strong>Plan:</strong> Send an alert so you know before items run out.</p>
-          </article>
-
-          <article class="planned-card">
-            <div class="planned-head">
-              <span class="planned-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              </span>
-              <span class="tag">Planned</span>
-            </div>
-            <h3>Weekly report</h3>
-            <p class="planned-line"><strong>Problem:</strong> Pulling the same numbers each week takes effort.</p>
-            <p class="planned-line"><strong>Plan:</strong> Send weekly numbers without copy and paste.</p>
-          </article>
+        <div class="more-projects-row">
+          <a class="more-projects-link" href="automation.html">More projects</a>
         </div>
       </div>
     </section>
@@ -430,63 +277,77 @@
     <section class="section section-alt" id="certifications">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Certificates</span>
-          <h2>Things I studied</h2>
+          <h2>Certifications</h2>
         </div>
 
         <div class="certs-grid">
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/data-engineer.png" alt="Data Engineer Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/data-engineer.png" alt="Data Engineer Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">Data Engineer Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/DEA0015802381081" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/data-scientist.png" alt="Data Scientist Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/data-scientist.png" alt="Data Scientist Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">Data Scientist Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/DSA0010802545268" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/ai-engineer.jpg" alt="AI Engineer for Data Scientists Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/ai-engineer.jpg" alt="AI Engineer for Data Scientists Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">AI Engineer for Data Scientists Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/AEDS0010161276053" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/python-developer.svg" alt="Python Developer Associate certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/python-developer.svg" alt="Python Developer Associate certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">Python Developer Associate</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
             </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/certificate/PDEVA0012581531632" target="_blank" rel="noopener noreferrer">View certificate</a>
+            </div>
           </article>
 
           <article class="cert-card">
             <div class="cert-badge-frame">
-              <img class="cert-badge-img" src="images/certs/ai-fundamentals.jpg" alt="AI Fundamentals certification badge" loading="lazy">
+              <img class="cert-badge-img" src="images/certs/ai-fundamentals.jpg" alt="AI Fundamentals certification badge" data-fallback-title="DataCamp" loading="lazy">
             </div>
             <div class="cert-body">
               <h3 class="cert-title">AI Fundamentals</h3>
               <p class="cert-issuer">DataCamp</p>
               <p class="cert-date">Issued Dec 2026</p>
+            </div>
+            <div class="cert-footer">
+              <a href="https://www.datacamp.com/skill-verification/AIF0021804933226" target="_blank" rel="noopener noreferrer">View certificate</a>
             </div>
           </article>
         </div>
@@ -501,93 +362,12 @@
             <p class="cert-issuer">EF SET</p>
             <p class="cert-english-meta">Issued Jan 2025</p>
           </div>
+          <div class="cert-english-action">
+            <a href="https://cert.efset.org/en/YBGi1c" target="_blank" rel="noopener noreferrer">View certificate</a>
+          </div>
         </article>
 
         <p class="certs-note">These certificates list my legal name, Jesh Magayanes.</p>
-      </div>
-    </section>
-
-    <!-- Experience Highlights & Skills -->
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Work &amp; Tools</span>
-          <h2>Where I've been</h2>
-          <p>Places I've worked over the years.</p>
-        </div>
-
-        <div class="employer-strip" style="margin-bottom: 2rem;">
-          <div class="employer-chip">
-            <b>Cambridge University Press &amp; Assessment</b>
-            <span>Data Analyst &middot; Oct 2026&ndash;Present<br>School Approval Officer &middot; Mar 2025&ndash;Sep 2026</span>
-          </div>
-          <div class="employer-chip">
-            <b>Art Storefronts</b>
-            <span>Technical Support Rep &middot; May&ndash;Dec 2024</span>
-          </div>
-          <div class="employer-chip">
-            <b>TaskUs (Instagram)</b>
-            <span>Quality Analyst &middot; Sep 2020&ndash;May 2024</span>
-          </div>
-          <div class="employer-chip">
-            <b>Teleperformance (AT&amp;T Mobile)</b>
-            <span>Technical &amp; Customer Support &middot; Jun 2019&ndash;Sep 2020</span>
-          </div>
-          <div class="employer-chip">
-            <b>Concentrix (Apple, TripAdvisor)</b>
-            <span>Support Representative &middot; Jun 2018&ndash;Jun 2019</span>
-          </div>
-          <div class="employer-chip">
-            <b>1-800-Flowers</b>
-            <span>Customer Support (Seasonal) &middot; Apr&ndash;May 2018</span>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3>Support &amp; Collaboration</h3>
-            <div class="tag-list">
-              <span class="tag">Zendesk</span>
-              <span class="tag">Salesforce</span>
-              <span class="tag">Intercom</span>
-              <span class="tag">8x8</span>
-              <span class="tag">Hubstaff</span>
-              <span class="tag">Slack</span>
-              <span class="tag">Microsoft Teams</span>
-              <span class="tag">Zoom</span>
-            </div>
-          </div>
-          <div class="card">
-            <h3>Data &amp; Automation</h3>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">Power Query</span>
-              <span class="tag">Dataverse</span>
-              <span class="tag">Power Pages</span>
-              <span class="tag">Excel</span>
-              <span class="tag">Google Apps Script</span>
-              <span class="tag">n8n</span>
-              <span class="tag">Gemini API</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">Google Sheets</span>
-            </div>
-          </div>
-          <div class="card">
-            <h3>Web &amp; Integrations</h3>
-            <div class="tag-list">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Express</span>
-              <span class="tag">Webhooks</span>
-              <span class="tag">API Troubleshooting</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -595,12 +375,17 @@
     <section class="section section-dark" id="contact">
       <div class="wrap">
         <div class="grid-2" style="align-items: center;">
-          <div>
-            <span class="eyebrow">Contact</span>
-            <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem;">Say hello</h2>
-            <p class="lead">
-              Have a role or a question? Send me a message. I'm happy to talk.
-            </p>
+          <div class="contact-intro">
+            <div class="contact-intro-text">
+              <span class="eyebrow">Contact</span>
+              <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem;">Let's connect</h2>
+              <p class="lead">
+                Have a role or a question? Send me a message. I'm happy to talk.
+              </p>
+            </div>
+            <div class="contact-photo-wrap">
+              <img class="contact-photo" src="images/jay.jpg" alt="Jay Magayanes">
+            </div>
           </div>
           <div class="card">
             <h3>Find me here</h3>
@@ -623,8 +408,9 @@
     <div class="wrap footer-grid">
       <span>Jay Magayanes</span>
       <div class="footer-links">
-        <a href="support.html">Support</a>
-        <a href="automation.html">Data &amp; tools</a>
+        <a href="experience.html">Experience</a>
+        <a href="why-me.html">Why me</a>
+        <a href="automation.html">More projects</a>
         <a href="mailto:magayanesjesh@gmail.com">Email</a>
       </div>
     </div>
